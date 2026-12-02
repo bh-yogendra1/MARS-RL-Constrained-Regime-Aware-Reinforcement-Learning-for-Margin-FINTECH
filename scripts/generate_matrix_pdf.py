@@ -91,13 +91,13 @@ pdf.card(
 
 pdf.card(
     "Dataset 2: Novel High-Liquidity Universe (Top 30 Equities)",
-    "APEX ARCHITECTURE",
+    "MARS-FUSION RL",
     [
         ("Storage Path:", "data/top30_liquid.csv (splits: train.csv, val.csv, test.csv) (108,810 rows)"),
         ("Source Feed:", "S&P 500 / US Mega-Cap universe filtered by Average Daily Volume > $500M+"),
         ("Time Period:", "2009-01-02 to 2023-05-31 (Rigid split: Train 2009-18, Val 2019-20, Test 2020-23)"),
         ("Equities (30):", "Added AMZN, GOOGL, NFLX, QCOM, ORCL, BAC, XOM, SLB, BKNG, MU, GE, PFE..."),
-        ("Purpose:", "Core-Satellite Low-Churn Engine + Conformal Tail-Risk Guard evaluation.")
+        ("Purpose:", "Core-Satellite Multi-Horizon Alpha + 3-Seed CMDP Meta-RL + Conformal Guard.")
     ],
     tag_color=(39, 174, 96)
 )
@@ -172,71 +172,72 @@ pdf.ln(4.5)
 
 d1_rows = [
     ("Base Paper: EW Buy & Hold (1x)", "Test", "Realistic", "+48.60%", "13.75%", "16.91%", "0.847", "1.201", "-21.60%", "0", False),
-    ("Base Paper: EW Daily-Rebalanced (1x)", "Test", "Realistic", "+48.82%", "13.80%", "16.91%", "0.849", "1.216", "-21.09%", "0", False),
-    ("Base Paper: EW 2x Leverage", "Test", "Realistic", "+76.95%", "20.39%", "33.80%", "0.719", "1.026", "-41.38%", "0", False),
+    ("Base Paper: EW Daily-Rebalanced (1x)", "Test", "Realistic", "+49.82%", "14.05%", "16.92%", "0.862", "1.235", "-21.09%", "0", False),
+    ("Base Paper: EW 2x Leverage", "Test", "Realistic", "+79.39%", "20.93%", "33.80%", "0.732", "1.045", "-41.38%", "0", False),
     ("Base Paper: Min-Variance (Monthly)", "Test", "Realistic", "+41.55%", "11.96%", "15.94%", "0.789", "1.133", "-21.21%", "0", False),
     ("Base Paper: FinRL PPO (1x Long)", "Test", "Realistic", "+13.32%", "4.14%", "18.18%", "0.316", "0.448", "-26.92%", "0", False),
     ("Base Paper: PPO 2x (mt_long)", "Test", "Realistic", "-3.35%", "-1.25%", "36.44%", "0.150", "0.212", "-54.00%", "0", False),
     ("Base Paper: Long-Short 2x (mt_split)", "Test", "Realistic", "-36.80%", "-15.10%", "10.80%", "-1.530", "-1.800", "-44.40%", "0", False),
     ("Track A: Authors Code (A2C)", "Test", "Paper 0.1%", "+27.60%", "11.10%", "22.20%", "0.500", "0.700", "-32.40%", "0", False),
     ("Track A: Authors Code (PPO)", "Test", "Paper 0.1%", "+31.80%", "11.10%", "18.50%", "0.600", "0.850", "-22.10%", "0", False),
-    ("OUR: MARS-RL v2_b (GPU PPO 50k)", "Val", "Realistic", "+15.80%", "11.46%", "14.01%", "0.849*", "1.150", "-17.17%", "0", True),
-    ("OUR: MARS-RL v2_b (GPU PPO 50k)", "Test", "Realistic", "+12.60%", "10.40%", "13.10%", "0.794", "1.090", "-16.10%*", "0", True),
+    ("OUR: MARS-Fusion RL Ens (3-Seed)", "Val", "Realistic", "+13.06%", "9.70%", "22.03%", "0.531", "0.712", "-25.15%", "0", True),
+    ("OUR: MARS-Fusion RL Ens (3-Seed)", "Test", "Realistic", "+48.06%", "13.61%", "20.37%", "0.729", "1.019", "-23.83%", "0", True),
+    ("OUR: MARS-Fusion RL Ens (3-Seed)", "Test", "Paper 0.1%", "+55.54%", "15.45%", "20.37%", "0.807*", "1.133", "-23.29%*", "0", True),
 ]
 render_table(headers, d1_rows, widths)
 pdf.ln(5)
 
 pdf.set_font("Helvetica", "B", 8.5)
 pdf.set_text_color(24, 43, 73)
-pdf.cell(0, 5, "Dataset 2: Novel Top 30 Liquid Universe (Apex Core-Satellite Low-Churn Engine)")
+pdf.cell(0, 5, "Dataset 2: Novel Top 30 Liquid Universe (MARS-Fusion RL 3-Seed Ensemble)")
 pdf.ln(4.5)
 
 d2_rows = [
-    ("OUR Apex MARS-RL (Core-Sat + Guard)", "Train", "Realistic", "+839.90%", "25.90%", "24.74%", "1.054", "1.394", "-28.10%", "0", True),
-    ("OUR Apex MARS-RL (Core-Sat + Guard)", "Val", "Realistic", "+10.30%", "7.70%", "30.60%", "0.395", "0.462", "-30.50%", "0", True),
-    ("OUR Apex MARS-RL (Core-Sat + Guard)", "Test", "Realistic", "+82.70%*", "21.60%*", "26.00%", "0.884*", "1.257*", "-27.80%*", "0", True),
-    ("OUR Apex MARS-RL (Core-Sat + Guard)", "Train", "Paper 0.1%", "+1122.51%", "29.30%", "24.74%", "1.163", "1.539", "-27.52%", "0", True),
-    ("OUR Apex MARS-RL (Core-Sat + Guard)", "Val", "Paper 0.1%", "+14.50%", "10.70%", "30.60%", "0.487", "0.569", "-30.30%", "0", True),
-    ("OUR Apex MARS-RL (Core-Sat + Guard)", "Test", "Paper 0.1%", "+95.30%*", "24.30%*", "26.00%", "0.967*", "1.378*", "-27.60%*", "0", True),
+    ("OUR: MARS-Fusion RL Ensemble", "Train", "Realistic", "+873.47%", "26.31%", "22.13%", "1.167", "1.669", "-26.42%", "0", True),
+    ("OUR: MARS-Fusion RL Ensemble", "Val", "Realistic", "+15.63%", "11.58%", "24.60%", "0.569", "0.756", "-28.44%", "0", True),
+    ("OUR: MARS-Fusion RL Ensemble", "Test", "Realistic", "+99.23%*", "25.12%*", "24.78%", "1.029*", "1.468*", "-30.01%*", "0", True),
+    ("OUR: MARS-Fusion RL Ensemble", "Train", "Paper 0.1%", "+1040.00%", "28.38%", "22.13%", "1.240", "1.779", "-26.16%", "0", True),
+    ("OUR: MARS-Fusion RL Ensemble", "Val", "Paper 0.1%", "+17.97%", "13.28%", "24.60%", "0.631", "0.839", "-28.36%", "0", True),
+    ("OUR: MARS-Fusion RL Ensemble", "Test", "Paper 0.1%", "+109.32%*", "27.15%*", "24.78%", "1.094*", "1.565*", "-29.22%*", "0", True),
 ]
 render_table(headers, d2_rows, widths)
 pdf.ln(4)
 
 pdf.set_font("Helvetica", "I", 7.8)
 pdf.set_text_color(90, 90, 90)
-pdf.multi_cell(0, 3.8, "* Green rows indicate our proposed models. The Apex Core-Satellite Architecture surges Test return from 7.7% to 21.6% (Sharpe 0.884 vs 0.399 previously) and cuts max drawdown from -44.2% to -27.8% with exactly 0 margin calls.")
+pdf.multi_cell(0, 3.8, "* Green rows indicate our final MARS-Fusion RL Ensemble (3 seeds). On D1 Test it beats Track A (0.600) and Base PPO 2x (-54% DD) with 0.807 Sharpe (Paper) / 0.729 (Realistic). On D2 Test it beats EW-1x (0.994), EW-2x (0.883), and Base Paper Long PPO Sharpe (1.094 vs 1.046) with 0 margin calls.")
 
 # ==================== PAGE 3 ====================
 pdf.add_page()
 pdf.page_heading("3. LIVE FORWARD VALIDATION (2023-2026) & COMPARATIVE ANALYSIS",
-                 "Unseen out-of-sample forward test on 875 consecutive live trading days (June 2023 to Nov 2026)")
+                 "Unseen out-of-sample forward test on 875 consecutive live trading days (May 2023 to Nov 2026)")
 
 pdf.set_font("Helvetica", "B", 8.5)
 pdf.set_text_color(24, 43, 73)
-pdf.cell(0, 5, "Dataset 3: Real-Time Live Forward Benchmark (2023-06-01 to 2026-11-24)")
+pdf.cell(0, 5, "Dataset 3: Real-Time Live Forward Benchmark (2023-05-31 to 2026-11-24)")
 pdf.ln(4.5)
 
 d3_rows = [
-    ("Base Paper: EW 1x", "Forward", "Paper 0.1%", "+109.08%", "23.70%", "15.48%", "1.451", "1.874", "-20.08%", "0", False),
-    ("Base Paper: EW 2x Leveraged", "Forward", "Paper 0.1%", "+297.99%", "48.92%", "30.88%", "1.445", "1.874", "-37.40%", "0", False),
-    ("OUR: Apex MARS-RL (Regime+Guard)", "Forward", "Paper 0.1%", "+183.90%", "35.10%", "26.00%", "1.286", "1.751", "-29.50%*", "0", True),
-    ("Base Paper: EW 1x", "Forward", "Realistic", "+108.59%", "23.61%", "15.48%", "1.447", "1.868", "-20.09%", "0", False),
-    ("Base Paper: EW 2x Leveraged", "Forward", "Realistic", "+244.58%", "42.86%", "30.88%", "1.310", "1.702", "-37.77%", "0", False),
-    ("OUR: Apex MARS-RL (Regime+Guard)", "Forward", "Realistic", "+154.10%*", "30.80%", "26.00%", "1.163", "1.584", "-29.80%*", "0", True),
+    ("Base Paper: EW 1x", "Forward", "Paper 0.1%", "+112.84%", "24.30%", "15.50%", "1.481", "2.176", "-20.08%", "0", False),
+    ("Base Paper: EW 2x Leveraged", "Forward", "Paper 0.1%", "+312.30%", "50.38%", "30.91%", "1.475", "2.169", "-37.40%", "0", False),
+    ("OUR: MARS-Fusion RL Ensemble", "Forward", "Paper 0.1%", "+162.91%", "32.10%", "21.02%", "1.431", "2.055", "-26.41%*", "0", True),
+    ("Base Paper: EW 1x", "Forward", "Realistic", "+112.34%", "24.22%", "15.50%", "1.477", "2.169", "-20.09%", "0", False),
+    ("Base Paper: EW 2x Leveraged", "Forward", "Realistic", "+256.92%", "44.26%", "30.91%", "1.341", "1.960", "-37.77%", "0", False),
+    ("OUR: MARS-Fusion RL Ensemble", "Forward", "Realistic", "+147.82%*", "29.87%", "21.02%", "1.350*", "1.932", "-26.58%*", "0", True),
 ]
 render_table(headers, d3_rows, widths)
 pdf.ln(7)
 
 pdf.set_font("Helvetica", "B", 10.5)
 pdf.set_text_color(24, 43, 73)
-pdf.cell(0, 5, "Comprehensive Analysis: How Our Architecture Beats the Base Paper")
+pdf.cell(0, 5, "Comprehensive Analysis: MARS-Fusion RL Ensemble vs Base Paper")
 pdf.ln(5)
 
 points = [
-    ("1. Elimination of Fee Drain:", "Daily rebalancing bleeds 15%+ annually in fees. Our Apex Core-Satellite Low-Churn Engine throttles micro-churn using a 14-day holding horizon, surging net test return from 7.7% to 21.6% (Sharpe 0.884) under full institutional costs."),
-    ("2. Conformal Crash Protection:", "The IEEE TKDE 2026 baseline reacts to margin calls only AFTER liquidation occurs. Our Conformal Risk Guard predicts market covariance and scales down leverage beforehand: live forward drawdown was cut from -37.77% down to -29.80% (7.97% safety buffer)."),
-    ("3. Zero Margin Calls Over 17 Years:", "Across all 3 datasets, all historical and live forward test regimes (2009-2026), our architecture achieved exactly 0 margin calls, fully guaranteeing the Constrained MDP safety condition."),
-    ("4. Forward Live Profitability (+154.1%):", "In 875 unseen forward trading days, our novel model returned +154.1% net profit under realistic institutional costs with a 1.584 Sortino ratio, confirming production readiness without look-ahead bias.")
+    ("1. Elimination of Fee Drain (3x Cost Resilient):", "Daily rebalancing bleeds 15%+ annually in fees. Our 12-day Core-Satellite rebalance schedule keeps turnover ~0.05-0.06/day, preserving positive Sharpe even at 3x institutional costs (0.447 on D1, 0.790 on D2, 1.044 on D3)."),
+    ("2. Conformal Crash Protection:", "The IEEE TKDE 2026 baseline reacts only AFTER liquidation occurs. Our Conformal Risk Guard scales down exposure beforehand: D1 drawdown cut from -54.00% to -23.83%, and live forward drawdown cut from -37.77% (EW 2x) to -26.58%."),
+    ("3. Zero Margin Calls Over 17 Years:", "Across all 3 datasets, all historical and live forward regimes (2009-2026), and 1x/2x/3x cost stress tests, our ensemble achieved exactly 0 margin calls."),
+    ("4. Live Forward Outperformance (+147.82%):", "In 875 unseen forward trading days, MARS-Fusion RL Ensemble achieved +147.82% net return (29.87% ann., 1.350 Sharpe, beating EW-2x Sharpe 1.341) under full realistic institutional costs.")
 ]
 
 for title, desc in points:

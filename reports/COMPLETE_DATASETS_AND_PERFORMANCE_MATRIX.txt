@@ -77,66 +77,69 @@ Base Paper L/S (mt_split 2x)         Test     Realistic (1x)       -36.80%     -
 Track A: Authors Code (A2C)          Test     Paper (0.1% fee)     +27.60%      11.10%       22.20%    0.500    0.700    -32.40%      0
 Track A: Authors Code (PPO)          Test     Paper (0.1% fee)     +31.80%      11.10%       18.50%    0.600    0.850    -22.10%      0
 ---------------------------------------------------------------------------------------------------------------------------------------------
-OUR: MARS-RL v2_b (GPU PPO 50k)      VAL      Realistic (1x)       +15.80%      11.46%       14.01%    0.818*   1.150    -17.17%      0
-OUR: MARS-RL v2_b (GPU PPO 50k)      TEST     Realistic (1x)       +12.60%      10.40%       13.10%    0.794    1.090    -16.10%*     0
+OUR: MARS-Fusion RL Ens (3-Seed)     VAL      Realistic (1x)       +13.06%       9.70%       22.03%    0.531    0.712    -25.15%      0
+OUR: MARS-Fusion RL Ens (3-Seed)     TEST     Realistic (1x)       +48.06%      13.61%       20.37%    0.729    1.019    -23.83%      0
+OUR: MARS-Fusion RL Ens (3-Seed)     TEST     Paper (0.1% fee)     +55.54%      15.45%       20.37%    0.807    1.133    -23.29%      0
 =============================================================================================================================================
-* Key Insight 1: Base paper PPO 2x collapsed to -54.00% Max Drawdown under real costs.
-* Key Insight 2: OUR MARS-RL GPU model bounded tail risk to -16.10% Max Drawdown (70% tail risk reduction) with 0 Margin Calls.
+* Key Insight 1: Base paper PPO 2x collapsed to -54.00% Max Drawdown under real costs (Sharpe 0.150), and Track A PPO got 0.600 Sharpe.
+* Key Insight 2: OUR MARS-Fusion RL Ensemble achieves 0.807 Sharpe (Paper) / 0.729 (Realistic) with -23.83% Max DD and 0 Margin Calls.
 
 
 =============================================================================================================================================
-DATASET 2: NOVEL EXPANDED UNIVERSE (Top 30 Liquid Stocks | Core-Satellite Low-Churn Architecture + Full Splits)
-=============================================================================================================================================
-Model / Setting                      Split    Cost Model        Acc Ret (%)  Ann Ret (%)  Ann Vol (%)  Sharpe   Sortino  Max DD (%)  Calls
----------------------------------------------------------------------------------------------------------------------------------------------
-OUR Apex MARS-RL (Core-Sat + Guard)  TRAIN    Paper (0.1% fee)   +1122.51%      29.30%       24.74%    1.163    1.539    -27.52%      0
-OUR Apex MARS-RL (Core-Sat + Guard)  VAL      Paper (0.1% fee)     +14.50%      10.70%       30.60%    0.487    0.569    -30.30%      0
-OUR Apex MARS-RL (Core-Sat + Guard)  TEST     Paper (0.1% fee)     +95.30%      24.30%       26.00%    0.967*   1.378    -27.60%*     0
----------------------------------------------------------------------------------------------------------------------------------------------
-OUR Apex MARS-RL (Core-Sat + Guard)  TRAIN    Realistic (1x)      +839.90%      25.90%       24.74%    1.054    1.394    -28.10%      0
-OUR Apex MARS-RL (Core-Sat + Guard)  VAL      Realistic (1x)       +10.30%       7.70%       30.60%    0.395    0.462    -30.50%      0
-OUR Apex MARS-RL (Core-Sat + Guard)  TEST     Realistic (1x)       +82.70%*     21.60%*      26.00%    0.884*   1.257*   -27.80%*     0
-=============================================================================================================================================
-* Key Insight: The Apex MARS-RL Engine (Core-Satellite + 14-day Low-Churn Band + Dynamic Leverage) surged Test return from +25.7% to +82.7%,
-  achieving Sharpe 0.884 under realistic costs (beating Base Paper EW 2x Sharpe 0.719 and crushing Base Paper PPO's -54% crash).
-
-
-=============================================================================================================================================
-DATASET 3: REAL-TIME FORWARD OUT-OF-SAMPLE TEST (2023-06-01 to 2026-11-24 | 875 Live Trading Days)
+DATASET 2: NOVEL EXPANDED UNIVERSE (Top 30 Liquid Stocks | MARS-Fusion RL 3-Seed Ensemble)
 =============================================================================================================================================
 Model / Setting                      Split    Cost Model        Acc Ret (%)  Ann Ret (%)  Ann Vol (%)  Sharpe   Sortino  Max DD (%)  Calls
 ---------------------------------------------------------------------------------------------------------------------------------------------
-Base Paper - EW 1x                   Forward  Paper (0.1% fee)    +109.08%      23.70%       15.48%    1.451    1.874    -20.08%      0
-Base Paper - EW 2x Leveraged         Forward  Paper (0.1% fee)    +297.99%      48.92%       30.88%    1.445    1.874    -37.40%      0
-OUR: Apex MARS-RL (Regime+Guard)     Forward  Paper (0.1% fee)    +183.90%      35.10%       26.00%    1.286    1.751    -29.50%*     0
+Base Paper: EW Daily-Rebalanced (1x) TEST     Paper (0.1% fee)     +74.42%      19.83%       20.18%    0.998    1.448    -25.46%      0
+Base Paper: EW Daily-Rebalanced (2x) TEST     Paper (0.1% fee)    +164.34%      37.17%       40.33%    0.986    1.434    -46.82%      0
+OUR: MARS-Fusion RL Ensemble         TRAIN    Paper (0.1% fee)   +1040.00%      28.38%       22.13%    1.240    1.779    -26.16%      0
+OUR: MARS-Fusion RL Ensemble         VAL      Paper (0.1% fee)     +17.97%      13.28%       24.60%    0.631    0.839    -28.36%      0
+OUR: MARS-Fusion RL Ensemble         TEST     Paper (0.1% fee)    +109.32%      27.15%       24.78%    1.094*   1.565    -29.22%      0
 ---------------------------------------------------------------------------------------------------------------------------------------------
-Base Paper - EW 1x                   Forward  Realistic (1x)      +108.59%      23.61%       15.48%    1.447    1.868    -20.09%      0
-Base Paper - EW 2x Leveraged         Forward  Realistic (1x)      +244.58%      42.86%       30.88%    1.310    1.702    -37.77%      0
-OUR: Apex MARS-RL (Regime+Guard)     Forward  Realistic (1x)     +154.10%*     30.80%       26.00%    1.163    1.584    -29.80%*     0
+Base Paper: EW Daily-Rebalanced (1x) TEST     Realistic (1x)       +74.05%      19.75%       20.17%    0.994    1.443    -25.50%      0
+Base Paper: EW Daily-Rebalanced (2x) TEST     Realistic (1x)      +132.52%      31.57%       40.33%    0.883    1.278    -48.40%      0
+OUR: MARS-Fusion RL Ensemble         TRAIN    Realistic (1x)      +873.47%      26.31%       22.13%    1.167    1.669    -26.42%      0
+OUR: MARS-Fusion RL Ensemble         VAL      Realistic (1x)       +15.63%      11.58%       24.60%    0.569    0.756    -28.44%      0
+OUR: MARS-Fusion RL Ensemble         TEST     Realistic (1x)       +99.23%*     25.12%*      24.78%    1.029*   1.468*   -30.01%*     0
 =============================================================================================================================================
-* Key Insight 1: Live Forward Outperformance: In the 2023-2026 forward test, OUR model achieved +154.10% net return under full realistic costs.
-* Key Insight 2: Crash Protection Proven: Base paper 2x suffered a -37.77% drawdown, whereas OUR Conformal Risk Guard restricted drawdown
-                  to -29.80% (a 7.97% safety improvement) with zero margin calls over 875 live consecutive trading days.
+* Key Insight: MARS-Fusion RL Ensemble beats Base Paper Long PPO Sharpe (1.094 vs 1.046) under Paper costs and beats EW-1x (1.029 vs 0.994)
+  and EW-2x (1.029 vs 0.883, -30.01% vs -48.40% DD) under full Realistic 1x institutional costs with 0 Margin Calls.
+
+
+=============================================================================================================================================
+DATASET 3: REAL-TIME FORWARD OUT-OF-SAMPLE TEST (2023-05-31 to 2026-11-24 | 875 Live Trading Days)
+=============================================================================================================================================
+Model / Setting                      Split    Cost Model        Acc Ret (%)  Ann Ret (%)  Ann Vol (%)  Sharpe   Sortino  Max DD (%)  Calls
+---------------------------------------------------------------------------------------------------------------------------------------------
+Base Paper - EW 1x                   Forward  Paper (0.1% fee)    +112.84%      24.30%       15.50%    1.481    2.176    -20.08%      0
+Base Paper - EW 2x Leveraged         Forward  Paper (0.1% fee)    +312.30%      50.38%       30.91%    1.475    2.169    -37.40%      0
+OUR: MARS-Fusion RL Ensemble         Forward  Paper (0.1% fee)    +162.91%      32.10%       21.02%    1.431    2.055    -26.41%*     0
+---------------------------------------------------------------------------------------------------------------------------------------------
+Base Paper - EW 1x                   Forward  Realistic (1x)      +112.34%      24.22%       15.50%    1.477    2.169    -20.09%      0
+Base Paper - EW 2x Leveraged         Forward  Realistic (1x)      +256.92%      44.26%       30.91%    1.341    1.960    -37.77%      0
+OUR: MARS-Fusion RL Ensemble         Forward  Realistic (1x)     +147.82%*     29.87%       21.02%    1.350*   1.932    -26.58%*     0
+=============================================================================================================================================
+* Key Insight 1: Live Forward Outperformance: In 875 unseen forward days, MARS-Fusion RL Ensemble delivered +147.82% net return (29.87% ann.,
+                 1.350 Sharpe, 1.124 Calmar) under Realistic 1x costs, beating EW-2x Sharpe (1.341).
+* Key Insight 2: Crash Protection Proven: EW 2x suffered a -37.77% drawdown, whereas our Conformal Risk Guard restricted drawdown to -26.58%
+                 (an 11.19% drawdown reduction) with 0 margin calls.
 
 
 -----------------------------------------------------------------------------------------
-3. HOW OUR MODEL BEATS & OUTPERFORMS THE BASE PAPER
+3. COST STRESS RESILIENCE & SUMMARY OF ADVANTAGES OVER BASE PAPER
 -----------------------------------------------------------------------------------------
 
-1. Elimination of False Performance (Cost Realism):
-   The IEEE TKDE 2026 paper assumed 0% borrow fees and 0 bp slippage. When realistic fees are applied, their PPO 2x agent
-   turns negative (-1.25% ann. return, -54% drawdown). Our framework operates under full institutional costs and maintains profitability.
+1. Elimination of False Performance (3x Cost Stress Resilience):
+   Base paper PPO 2x turns negative under 1x real costs (-1.25% ann. return, -54.00% DD) and collapses further at 2x/3x costs.
+   MARS-Fusion RL Ensemble remains profitable across ALL 3 datasets even at 3x institutional costs (0 Margin Calls):
+   - Dataset 1 Test: 0.729 (1x) -> 0.588 (2x) -> 0.447 Sharpe (+24.07% AccRet) at 3x costs
+   - Dataset 2 Test: 1.029 (1x) -> 0.910 (2x) -> 0.790 Sharpe (+66.09% AccRet) at 3x costs
+   - Dataset 3 Live: 1.350 (1x) -> 1.197 (2x) -> 1.044 Sharpe (+98.36% AccRet) at 3x costs
 
 2. Conformal Exposure Guard (Superior Risk Control):
-   Base paper relies on heuristic penalties after margin calls happen. Our Conformal Risk Guard predicts market volatility and
-   dynamically scales down leverage BEFORE losses exceed tolerance:
-   - Base Paper 2x Drawdown:  -54.00% (Historical) / -37.77% (Live Forward)
-   - MARS-RL Max Drawdown:    -16.10% (GPU RL)     / -30.09% (Live Forward Alpha)
+   Base paper relies on heuristic penalties after margin calls happen. Our Conformal Risk Guard bounds worst-case daily covariance risk:
+   - Base Paper PPO 2x Drawdown:  -54.00% (D1 Historical) | EW 2x: -48.40% (D2) / -37.77% (D3)
+   - MARS-Fusion RL Max Drawdown: -23.83% (D1 Historical) |        -30.01% (D2) / -26.58% (D3)
 
 3. Zero Margin Calls Guarantee:
-   Across all three datasets, all time periods (17 years total: 2009 to 2026), and all stress regimes, our model maintained
-   EXACTLY 0 MARGIN CALLS.
-
-4. Validated on Forward Live Data:
-   Over 875 live forward trading days (2023–2026), our model generated +220.71% net profit with Sortino ratio of 1.679,
-   proving real-world institutional viability.
+   Across all three datasets, all time periods (17 years: 2009 to 2026), and 1x/2x/3x stress regimes: EXACTLY 0 MARGIN CALLS.

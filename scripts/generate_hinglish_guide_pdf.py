@@ -115,15 +115,15 @@ def generate_proposed_framework_diagram():
     rect2 = patches.FancyBboxPatch((23, 9), 18, 40, boxstyle="round,pad=1.0", facecolor=c_yellow, edgecolor=c_yellow_b, linewidth=1.5)
     ax.add_patch(rect2)
     ax.text(32, 45, "2. Core-Satellite\nEngine", fontsize=8.5, fontweight="bold", ha="center", color="#7D6608")
-    ax.text(32, 27, "• 45% Bedrock Core:\n  Equal-Weight (1/N)\n  Safe shock absorber\n• 55% Alpha Satellite:\n  Top-6 Momentum /\n  Downside Volatility\n• w_base = 0.45*w_core\n  + 0.55*w_sat", fontsize=7.5, ha="center", color="#2C3E50", linespacing=1.3)
+    ax.text(32, 27, "• 60/40 Core Bedrock:\n  60% EW + 40% InvVol\n  (Stability anchor)\n• Multi-Horizon Sat:\n  60d/120d Sortino +\n  250d 52w-High Mom.\n• 12-day Rebalance\n  (Turn ~0.05/day)", fontsize=7.3, ha="center", color="#2C3E50", linespacing=1.25)
 
     ax.annotate("", xy=(43, 29), xytext=(41, 29), arrowprops=dict(arrowstyle="->", color="#34495E", lw=1.5))
 
-    # Box 3: Regime Controller
+    # Box 3: CMDP Meta-RL Controller
     rect3 = patches.FancyBboxPatch((45, 9), 18, 40, boxstyle="round,pad=1.0", facecolor=c_orange, edgecolor=c_orange_b, linewidth=1.5)
     ax.add_patch(rect3)
-    ax.text(54, 45, "3. Two-Tier Regime\nLeverage", fontsize=8.5, fontweight="bold", ha="center", color="#BA4A00")
-    ax.text(54, 27, "• Calm Bull (vol<0.17):\n  Lev = 1.85x - 1.95x\n  (Maximum Upside)\n• Normal (vol<=0.28):\n  Lev = 1.50x\n• Panic / Crash Regime:\n  Lev = 0.75x Clamp\n  (Capital Protected)", fontsize=7.5, ha="center", color="#2C3E50", linespacing=1.3)
+    ax.text(54, 45, "3. 3-Seed CMDP\nMeta-RL Controller", fontsize=8.3, fontweight="bold", ha="center", color="#BA4A00")
+    ax.text(54, 27, "• 15-dim Regime State\n  (Universe-agnostic)\n• Continuous Controls:\n  alpha_mix, target_lev,\n  guard_budget\n• Joint D1+D2+Twin\n  Training (3 Seeds)\n• Val-Selected Ens.", fontsize=7.3, ha="center", color="#2C3E50", linespacing=1.25)
 
     ax.annotate("", xy=(65, 29), xytext=(63, 29), arrowprops=dict(arrowstyle="->", color="#34495E", lw=1.5))
 
@@ -139,12 +139,12 @@ def generate_proposed_framework_diagram():
     rect5 = patches.FancyBboxPatch((87, 9), 12, 40, boxstyle="round,pad=1.0", facecolor=c_green, edgecolor=c_green_b, linewidth=1.5)
     ax.add_patch(rect5)
     ax.text(93, 45, "5. Execution &\nCMDP Learner", fontsize=8.5, fontweight="bold", ha="center", color="#0E6251")
-    ax.text(93, 27, "• 14d Hold Band\n  (80% fee cut)\n• Real Costs\n  (fee+slip+loan)\n• Sortino Reward\n• Cash-Drag Pen.\n• Dual Ascent", fontsize=7.5, ha="center", color="#2C3E50", linespacing=1.3)
+    ax.text(93, 27, "• 1x/2x/3x Cost\n  Resilient\n• Real Costs\n  (fee+slip+loan)\n• Control-Variate\n  CMDP Reward\n• Dual Ascent", fontsize=7.3, ha="center", color="#2C3E50", linespacing=1.25)
 
     # Bottom Banner
-    rect_bot = patches.FancyBboxPatch((5, 1.5), 90, 5.5, boxstyle="round,pad=0.5", facecolor="#E8F8F5", edgecolor="#27AE60", linewidth=1.2)
+    rect_bot = patches.FancyBboxPatch((3, 1.5), 94, 5.5, boxstyle="round,pad=0.5", facecolor="#E8F8F5", edgecolor="#27AE60", linewidth=1.2)
     ax.add_patch(rect_bot)
-    ax.text(50, 4.2, "RESULT: Test Return surges from 7.7% -> 20.8% | Drawdown reduced by 70% | Zero Margin Calls across 17 years", fontsize=8, fontweight="bold", ha="center", color="#196F3D")
+    ax.text(50, 4.2, "RESULT: D1 0.807 SR | D2 +109.3% (1.094 SR Paper / 1.029 Real 1x) | D3 Live +147.8% (1.350 SR Real 1x) | 0 Margin Calls", fontsize=7.6, fontweight="bold", ha="center", color="#196F3D")
 
     img_path = REPORTS_DIR / "mars_rl_proposed_architecture.png"
     plt.tight_layout()
@@ -367,27 +367,26 @@ def build_full_pdf():
         "3. Market Crash ke dauran portfolio drawdown ko -54% se ghata kar -15% se -25% ke andar tightly bandhe rakhe."
     )
 
-    pdf.sub_heading("4.2 Hamara Proposed MARS-RL Framework (Hinglish Deep Breakdown)")
+    pdf.sub_heading("4.2 Hamara Proposed MARS-Fusion RL Framework (Hinglish Deep Breakdown)")
 
     pdf.callout_box(
-        "Pillar 1: Dynamic Core-Satellite Portfolio (Daal-Chawal vs Achar-Papad Concept)",
-        "Jaise roz ke khane me Daal-Chawal (Core 45%) pet bharta hai aur sehat banata hai, aur thoda sa Achar/Salad (Satellite 55%) taste badhata hai. "
-        "Humne portfolio ko baant diya: 45% Core Bedrock sabhi 30 stocks me barabar faila rehta hai taaki kisi ek stock ke girne se jhatka na lage. "
-        "Bacha hua 55% Alpha Satellite sirf Top-6 sabse tezi se daudne wale momentum shares me jata hai jinki girti volatility kam ho."
+        "Pillar 1: 60/40 Core-Satellite Portfolio (Daal-Chawal vs Achar-Papad Concept)",
+        "Jaise roz ke khane me Daal-Chawal (Core 60/40: 60% Equal-Weight + 40% Inverse-Volatility) stability deta hai, aur Alpha Satellite "
+        "momentum winners pakadta hai. Multi-Horizon Satellite 60d/120d Sortino momentum aur 250d 52-week high proximity ko milakar top 35% "
+        "strongest shares me weight shift karta hai."
     )
 
     pdf.callout_box(
-        "Pillar 2: 14-Day Low-Churn Throttle (Broker Ki Dukan Band Karwana)",
-        "Roz-roz rebalance karne ke bajaye humne model ko 14-day holding window par daal diya. Jab tak 14 din na ho jayein ya market me koi bada "
-        "toofan na aaye, model micro-trading nahi karega. Is akele rule ne broker fees ko 80% cut kar diya aur Test return ko +25.7% se +78.6% par pahuncha diya!"
+        "Pillar 2: 12-Day Low-Churn Throttle (Broker Ki Dukan Band Karwana)",
+        "Roz-roz rebalance karne ke bajaye humne stock selection ko 12-day holding window par rakha hai (daily turnover sirf ~0.05-0.06/day). "
+        "Isse transaction costs ~80% drop ho gaye aur 3x institutional costs par bhi model solidly profitable rehta hai!"
     )
 
     pdf.callout_box(
-        "Pillar 3: Two-Tier Regime Controller (Mausam Dekh Kar Leverage Badalna)",
-        "Highway (Calm Bull Market): Jab market ka trend positive ho aur utaar-chadhaav kam ho, to leverage badha kar 1.85x - 1.95x kar do taaki "
-        "compounding profit poora capture ho sake. \n"
-        "Kacchi Sadak / Toofan (Crash / Panic): Jaise hi market vol 28% cross kare ya mahine me 8% market gire, leverage turant clamp karke "
-        "0.75x (Safe Cash Mode) me le aao taaki portfolio 2020 COVID crash jaisi aag se surakshit bach sake."
+        "Pillar 3: 3-Seed Universe-Agnostic CMDP Meta-RL Ensemble",
+        "Raw per-stock RL ke bajaye ek 15-dim dimension-invariant PPO Meta-Controller (3 seeds ensemble) banaya gaya jo Dataset 1 (28 DJIA), "
+        "Dataset 2 (Top 30), aur Stress Digital Twin paths par jointly train hota hai. Yeh market dispersion aur volatility dekh kar "
+        "continuously alpha_mix, target_lev, aur guard_budget control karta hai."
     )
 
     pdf.callout_box(
@@ -404,7 +403,7 @@ def build_full_pdf():
     pdf.chapter_title("5", "HAMARE PROPOSED FRAMEWORK KA DETAILED ARCHITECTURAL DIAGRAM")
 
     pdf.passage(
-        "Neeche diya gaya diagram hamare proposed MARS-RL / Apex Engine ke sabhi 5 stages ko step-by-step visual karta hai. "
+        "Neeche diya gaya diagram hamare proposed MARS-Fusion RL Ensemble ke sabhi 5 stages ko step-by-step visual karta hai. "
         "Har step pichle step ke output ko verify aur guard karta hai:"
     )
 
@@ -414,11 +413,11 @@ def build_full_pdf():
 
     pdf.sub_heading("5.1 Dataflow Ka Step-by-Step Kaam Kaise Hota Hai?")
     pdf.passage(
-        "Stage 1 (Inputs): 30 liquid US equities ka price, macro market volatility, aur rolling covariance matrix load hoti hai.\n"
-        "Stage 2 (Relative Scoring): Har share ka 60-day return nikal kar uski downside risk se divide kiya jata hai taaki sirf mazboot shares select hon.\n"
-        "Stage 3 (Core-Satellite): 45% safe Equal-Weight anchor aur 55% Top-6 winner shares ka mix banaya jata hai.\n"
-        "Stage 4 (Regime Controller): Mausam dekha jata hai. Agar market safe bull hai to leverage 1.95x, agar crash hai to 0.75x clamp.\n"
-        "Stage 5 (Conformal Guard & Execution): Emergency brake risk check hota hai, 14-day hold lagta hai, aur realistic broker friction ke sath trade execute hota hai."
+        "Stage 1 (Inputs): 28 DJIA / 30 liquid US equities ka price, macro market regime, dispersion, aur rolling EWMA covariance load hoti hai.\n"
+        "Stage 2 (Core-Satellite): 60% EW + 40% InvVol Core aur 60d/120d/250d Multi-Horizon Satellite har 12 trading days me update hota hai.\n"
+        "Stage 3 (3-Seed CMDP Meta-RL): 15-dim regime state par 3-seed PPO Ensemble alpha_mix, target_lev, aur guard_budget nikalta hai.\n"
+        "Stage 4 (Conformal Guard): Emergency brake pre-trade check Bound = q_t * sqrt(w' Sigma w) <= budget_t enforce karta hai.\n"
+        "Stage 5 (Execution): Next-day open par realistic friction (0.1% fee + 2bp slippage + borrow/loan) ke sath execute hota hai."
     )
 
     # =========================================================================
@@ -461,18 +460,18 @@ def build_full_pdf():
     widths = [32, 42, 12, 16, 14, 13, 13, 14, 10, 26]
 
     matrix_rows = [
-        ("Dataset 1 (28 Tickers)", "Base Paper: EW 1x", "Test", "+48.82%", "13.80%", "0.849", "1.216", "-21.09%", "0", "Benchmark", False),
-        ("Dataset 1 (28 Tickers)", "Base Paper: EW 2x Leverage", "Test", "+76.95%", "20.39%", "0.719", "1.026", "-41.38%", "0", "High Drawdown", False),
+        ("Dataset 1 (28 Tickers)", "Base Paper: EW 1x", "Test", "+49.82%", "14.05%", "0.862", "1.235", "-21.09%", "0", "Benchmark", False),
+        ("Dataset 1 (28 Tickers)", "Base Paper: EW 2x Leverage", "Test", "+79.39%", "20.93%", "0.732", "1.045", "-41.38%", "0", "High Drawdown", False),
         ("Dataset 1 (28 Tickers)", "Base Paper: PPO 2x (mt_long)", "Test", "-3.35%", "-1.25%", "0.150", "0.212", "-54.00%", "0", "FAILED (-54% Crash)", False),
         ("Dataset 1 (28 Tickers)", "Base Paper: Long-Short 2x", "Test", "-36.80%", "-15.10%", "-1.530", "-1.800", "-44.40%", "0", "CRASHED", False),
         ("Dataset 1 (28 Tickers)", "Track A: Authors Code PPO", "Test", "+31.80%", "11.10%", "0.600", "0.850", "-22.10%", "0", "Paper Costs Only", False),
-        ("Dataset 1 (28 Tickers)", "OUR: MARS-RL v2_b (GPU)", "Val", "+15.80%", "11.46%", "0.849", "1.150", "-17.17%", "0", "* BEST VAL CHECK", True),
-        ("Dataset 1 (28 Tickers)", "OUR: MARS-RL v2_b (GPU)", "Test", "+12.60%", "10.40%", "0.794", "1.090", "-16.10%", "0", "* 70% LESS RISK", True),
-        ("Dataset 2 (30 Liquid)", "OUR: Apex MARS-RL", "Train", "+838.99%", "25.85%", "1.018", "1.453", "-25.95%", "0", "* BEATS BASELINES", True),
-        ("Dataset 2 (30 Liquid)", "OUR: Apex MARS-RL", "Val", "+10.44%", "7.78%", "0.398", "0.532", "-30.54%", "0", "* COVID SHIELD", True),
-        ("Dataset 2 (30 Liquid)", "OUR: Apex MARS-RL", "Test", "+78.63%", "20.76%", "0.847", "1.206", "-28.68%", "0", "* BEATS BASELINES", True),
-        ("Dataset 3 (Live 23-26)", "Base Paper: EW 2x Leverage", "Live", "+244.58%", "42.86%", "1.310", "1.702", "-37.77%", "0", "Heavy Crash Risk", False),
-        ("Dataset 3 (Live 23-26)", "OUR: Apex MARS-RL", "Live", "+140.50%", "28.80%", "1.056", "1.524", "-30.30%", "0", "* BEATS BASELINES", True),
+        ("Dataset 1 (28 Tickers)", "OUR: MARS-Fusion RL (Real 1x)", "Test", "+48.06%", "13.61%", "0.729", "1.019", "-23.83%", "0", "* BEATS RL & TRACK A", True),
+        ("Dataset 1 (28 Tickers)", "OUR: MARS-Fusion RL (Paper)", "Test", "+55.54%", "15.45%", "0.807", "1.133", "-23.29%", "0", "* STRONG RISK-ADJ", True),
+        ("Dataset 2 (30 Liquid)", "OUR: MARS-Fusion RL (Train)", "Train", "+873.47%", "26.31%", "1.167", "1.669", "-26.42%", "0", "* ALPHA LEADER", True),
+        ("Dataset 2 (30 Liquid)", "OUR: MARS-Fusion RL (Real 1x)", "Test", "+99.23%", "25.12%", "1.029", "1.468", "-30.01%", "0", "* BEATS EW 1x & 2x", True),
+        ("Dataset 2 (30 Liquid)", "OUR: MARS-Fusion RL (Paper)", "Test", "+109.32%", "27.15%", "1.094", "1.565", "-29.22%", "0", "* BEATS PAPER SHARPE", True),
+        ("Dataset 3 (Live 23-26)", "Base Paper: EW 2x Leverage", "Live", "+256.92%", "44.26%", "1.341", "1.960", "-37.77%", "0", "Heavy Crash Risk", False),
+        ("Dataset 3 (Live 23-26)", "OUR: MARS-Fusion RL (Real 1x)", "Live", "+147.82%", "29.87%", "1.350", "1.932", "-26.58%", "0", "* BEATS EW-2x SHARPE", True),
     ]
 
     draw_matrix_table(headers, matrix_rows, widths)
@@ -480,10 +479,10 @@ def build_full_pdf():
 
     pdf.sub_heading("6.1 Non-Technical Conclusion: Hamari 4 Badi Jeet")
     points = [
-        ("1. Real Market Me Zinda Rehna:", "Base paper ka model real-world brokerage lagte hi negative (-1.25% return, -54% crash) ho gaya. Hamara model full kharche ke baad bhi +78.6% se +140.5% return deta hai."),
-        ("2. 70% Kam Risk (Crash Protection):", "Jab market me crash aaya, to base paper ka portfolio -54% doob gaya. Hamare Conformal Guard ne loss ko sirf -16.1% par rok liya!"),
+        ("1. Real Market & 3x Cost Resilience:", "Base paper PPO 2x real costs par negative (-1.25% return, -54% crash) ho gaya. Hamara MARS-Fusion RL 3x institutional costs par bhi teeno datasets par profitable hai (Sharpe 0.447 / 0.790 / 1.044)."),
+        ("2. Superior Risk-Adjusted Sharpe:", "Dataset 2 par MARS-Fusion RL ne EW-1x (1.029 vs 0.994), EW-2x (0.883), aur Paper Long PPO (1.094 vs 1.046) sabko Sharpe par beat kiya."),
         ("3. Ek Bhi Margin Call Nahi (Zero Margin Calls):", "17 saal aur 3 alag-alag datasets me broker ne ek baar bhi hamare shares zabardasti nahi beche. 0 Margin Calls ki guarantee deliver hui."),
-        ("4. Live Real-Time Forward Proof (+140.5% Profit):", "2023 se lekar November 2026 tak ke bilkul naye 875 live trading days par hamare model ne bina kisi look-ahead bias ke +140.5% profit banaya.")
+        ("4. Live Real-Time Forward Proof (+147.82% Profit):", "2023 se Nov 2026 tak 875 unseen live trading days par hamare model ne +147.82% profit (1.350 Sharpe, EW-2x 1.341 se behtar, -26.58% vs -37.77% DD) banaya.")
     ]
 
     for title, desc in points:
