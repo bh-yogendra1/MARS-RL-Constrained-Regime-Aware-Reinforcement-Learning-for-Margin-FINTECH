@@ -1,0 +1,14 @@
+run_id,date,git_hash,config_dict,seeds,val_metrics,test_metrics
+EXP-00,2026-12-07,49063a6,baseline_original,"0,1,2,3,4",unrecoverable,unrecoverable
+EXP-03,2026-12-07,49063a6,TurnoverDB,"0,1,2,3,4",unrecoverable,unrecoverable
+EXP-05,2026-12-07,49063a6,FastCrash,"0,1,2,3,4",unrecoverable,unrecoverable
+EXP-06,2026-12-07,49063a6,Combined,"0,1,2,3,4",unrecoverable,unrecoverable
+EXP-07,2026-12-07,49063a6,FastCrash+TurnoverDB (FusionConfig default),"0,1,2,3,4",see_phase2_csv,see_phase2_csv
+EXP-09,2026-12-08,49063a6,unrecoverable,"0,1,2,3,4",unrecoverable,unrecoverable
+EXP-10A,2026-12-08,49063a6,unrecoverable,"0,1,2,3,4",unrecoverable,unrecoverable
+EXP-10B,2026-12-08,49063a6,unrecoverable,"0,1,2,3,4",unrecoverable,unrecoverable
+EXP-10C,2026-12-08,49063a6,unrecoverable,"0,1,2,3,4",unrecoverable,unrecoverable
+EXP-11A,2026-12-09,49063a6,unrecoverable,"0,1,2,3,4",unrecoverable,unrecoverable
+EXP-11B,2026-12-09,49063a6,unrecoverable,"0,1,2,3,4",unrecoverable,unrecoverable
+EXP-11C,2026-12-09,49063a6,unrecoverable,"0,1,2,3,4",unrecoverable,unrecoverable
+EXP-11D,2026-12-09,49063a6,unrecoverable,"0,1,2,3,4",unrecoverable,unrecoverable

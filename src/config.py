@@ -117,4 +117,9 @@ SPLITS = {
     "val": ("2019-01-01", "2020-05-01"),     # 2019/01 - 2020/04
     "test": ("2020-05-01", "2023-06-01"),    # 2020/05 - 2023/05   (never used for any tuning)
 }
+PAPER_EXACT_SPLITS = {
+    "train": ("2009-01-02", "2018-12-31"),
+    "val": ("2019-01-02", "2020-04-30"),
+    "test": ("2020-05-01", "2023-05-31"),
+}
 WARMUP = 60                                  # first usable day index (feature warm-up)

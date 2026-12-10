@@ -436,7 +436,7 @@ class MarsMetaEnv(gym.Env):
         return obs, float(cv_reward), terminated, truncated, info
 
 
-def make_fusion_policy(models, panel: Panel, fcfg: FusionConfig | None = None):
+def make_fusion_policy(models, panel: Panel, fcfg: FusionConfig | None = None, debug_log: list | None = None):
     """Create a fast deterministic policy callable (single model or list of ensemble models)."""
     cfg = fcfg or FusionConfig()
     model_list = models if isinstance(models, (list, tuple)) else [models]
@@ -463,10 +463,12 @@ def make_fusion_policy(models, panel: Panel, fcfg: FusionConfig | None = None):
         acts = [m.predict(meta_obs, deterministic=True)[0] for m in model_list]
         act = np.mean(acts, axis=0)
         alpha_raw, def_raw, lev_raw, guard_budget = decode_meta_action(act, cfg)
+        lev_raw_decoded = float(lev_raw)
         alpha_raw, def_raw, lev_raw, guard_budget = _apply_regime_risk_controls(
             alpha_raw, def_raw, lev_raw, guard_budget,
             panel, t, dd, float(turb[t]), float(vol_acc[t]), cfg,
         )
+        lev_raw_controlled = float(lev_raw)
         alpha_state[0] = (1.0 - cfg.mix_ema) * alpha_state[0] + cfg.mix_ema * alpha_raw
         def_state[0] = (1.0 - cfg.mix_ema) * def_state[0] + cfg.mix_ema * def_raw
         eta_lev = cfg.lev_ema_down if lev_raw < lev_state[0] else cfg.lev_ema_up
@@ -475,6 +477,35 @@ def make_fusion_policy(models, panel: Panel, fcfg: FusionConfig | None = None):
         w_unit = _blend_sleeves(w_core[t], w_alpha[t], w_def[t], alpha_state[0], def_state[0])
         w_target = w_unit * lev_state[0]
         w_final = apply_conformal_guard(w_target, panel, t, guard_budget)
+        if debug_log is not None:
+            sig = float(np.sqrt(max(float(w_target @ panel.cov[t] @ w_target), 1e-12)))
+            bound = float(panel.conf_q[t]) * sig
+            guard_scale = float(min(1.0, guard_budget / max(bound, 1e-12)))
+            vol_ratio = float(panel.mkt[t, 0] / max(panel.mkt[t, 1], 1e-6))
+            is_crash = bool(float(turb[t]) > 2.00 or (float(vol_acc[t]) > 0.55 and vol_ratio > 1.25))
+            is_volatile = bool(vol_ratio > 1.25 or float(turb[t]) > 1.60)
+            dd_throttle_active = bool(dd > 0.14)
+            row = {
+                "t": int(t),
+                "date": str(panel.dates[t])[:10],
+                "ens_act": [float(x) for x in act],
+                "seed_acts": [[float(x) for x in a] for a in acts],
+                "lev_raw_decoded": lev_raw_decoded,
+                "lev_raw_controlled": lev_raw_controlled,
+                "lev_state": float(lev_state[0]),
+                "alpha_state": float(alpha_state[0]),
+                "def_state": float(def_state[0]),
+                "guard_budget": float(guard_budget),
+                "guard_scale": guard_scale,
+                "final_gross": float(np.abs(w_final).sum()),
+                "is_crash": is_crash,
+                "is_volatile": is_volatile,
+                "dd_throttle_active": dd_throttle_active,
+                "portfolio_dd": float(dd),
+                "w_unit": w_unit.copy(),
+                "w_final": w_final.copy(),
+            }
+            debug_log.append(row)
         return "w", w_final
 
     return policy
