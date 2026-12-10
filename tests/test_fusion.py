@@ -43,11 +43,13 @@ def test_fusion_no_lookahead(P):
         piv[k][t0 + 1 :] = piv[k][t0 + 1 :][rs.permutation(len(piv[k]) - t0 - 1)] * rs.uniform(0.5, 2.0)
     Q = build_panel(P.dates, P.tickers, piv["open"], piv["high"], piv["low"], piv["close"], piv["volume"])
 
-    c1, s1, sp1, _ = compute_core_sat_units(P, hold_days=12, top_frac=0.35)
-    c2, s2, sp2, _ = compute_core_sat_units(Q, hold_days=12, top_frac=0.35)
+    c1, a1, d1, spa1, spd1, *_ = compute_core_sat_units(P, hold_days=15, top_frac=0.65)
+    c2, a2, d2, spa2, spd2, *_ = compute_core_sat_units(Q, hold_days=15, top_frac=0.65)
     assert np.allclose(c1[: t0 + 1], c2[: t0 + 1], atol=1e-9)
-    assert np.allclose(s1[: t0 + 1], s2[: t0 + 1], atol=1e-9)
-    assert np.allclose(sp1[: t0 + 1], sp2[: t0 + 1], atol=1e-9)
+    assert np.allclose(a1[: t0 + 1], a2[: t0 + 1], atol=1e-9)
+    assert np.allclose(d1[: t0 + 1], d2[: t0 + 1], atol=1e-9)
+    assert np.allclose(spa1[: t0 + 1], spa2[: t0 + 1], atol=1e-9)
+    assert np.allclose(spd1[: t0 + 1], spd2[: t0 + 1], atol=1e-9)
 
 
 def test_conformal_guard_never_increases_exposure(P):
@@ -65,10 +67,10 @@ def test_meta_env_step_and_reset(P):
     fcfg = FusionConfig(sub_episode_len=120)
     env = MarsMetaEnv([(P, P.split_range("train"), [])], cost=CostConfig(), fcfg=fcfg, twin_prob=0.0, seed=0)
     obs, _ = env.reset(seed=1)
-    assert obs.shape == (15,)
+    assert obs.shape == (22,)
     assert np.isfinite(obs).all()
     for _ in range(10):
-        obs, r, te, tr, info = env.step(np.zeros(3, dtype=np.float32))
+        obs, r, te, tr, info = env.step(np.zeros(4, dtype=np.float32))
         assert np.isfinite(r)
         assert np.isfinite(obs).all()
         assert info["margin_call"] == 0

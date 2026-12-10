@@ -1,0 +1,6 @@
+Experiment,Hypothesis_Primary_Change
+EW-1x,Base Paper Equal-Weight 1x Benchmark
+EXP-09,Control: Core-Anchored + Unconditional Calm Boost (+0.18x) + Deadband 0.04
+EXP-10A,Trend-Confirmed Calm Exposure (b200>0 & vol_ratio<1.15) + Deadband 0.04
+EXP-10B,Turnover Efficiency (Deadband 0.06) + EXP-09
+EXP-10C,Combined: Trend-Confirmed Exposure + Deadband 0.06

@@ -1,0 +1,10 @@
+Dataset,Model,Metrics_Beaten_of_8,Beat_AnnRet,Beat_Sharpe,Beat_Sortino,Beat_Vol,Beat_MaxDD,Beat_Calmar,Beat_CVaR5,Beat_Turnover
+D1 Test,EXP-07,3,False,False,False,True,True,False,True,False
+D1 Test,EXP-08,3,False,False,False,True,True,False,True,False
+D1 Test,EXP-09,3,False,False,False,True,True,False,True,False
+D2 Test,EXP-07,3,False,False,False,True,True,False,True,False
+D2 Test,EXP-08,3,False,False,False,True,True,False,True,False
+D2 Test,EXP-09,6,False,True,True,True,True,True,True,False
+D3 Live,EXP-07,3,False,False,False,True,True,False,True,False
+D3 Live,EXP-08,3,False,False,False,True,True,False,True,False
+D3 Live,EXP-09,3,False,False,False,True,True,False,True,False

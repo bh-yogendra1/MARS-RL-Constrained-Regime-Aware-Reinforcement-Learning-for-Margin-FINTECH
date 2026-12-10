@@ -1,0 +1,5 @@
+Experiment,Hypothesis_Primary_Change
+EW-1x,Base Paper Equal-Weight 1x Benchmark
+EXP-07,Control: FastCrash + TurnoverDB
+EXP-08,Core-Anchored (75-95% HRP Core) + FastCrash + TurnoverDB
+EXP-09,Core-Anchored + Calm Exposure (+0.18x) + FastCrash + TurnoverDB

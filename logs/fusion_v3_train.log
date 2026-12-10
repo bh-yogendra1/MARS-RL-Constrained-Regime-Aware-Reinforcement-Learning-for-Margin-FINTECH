@@ -1,0 +1,106 @@
+╭───────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ⚡ MARS-FUSION RL: MULTI-SEED TRAINING, VALIDATION & 3-DATASET BENCHMARK SUITE                    │
+│ Joint Multi-Universe CMDP Meta-RL Ensemble + Core-Satellite Multi-Horizon Alpha + Conformal Guard │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────╯
+  ✓ All Libraries Loaded ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% • 4/4 0:00:02 0:00:00
+
+PHASE 1: Safe GPU Verification & Loading All 3 Datasets
+[GPU Manager] Safe GPU active -> cuda:1 (NVIDIA A100-PCIE-40GB) | Memory Cap: 25.0%
+  ✓ All 3 Datasets Ready ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% • 4/4 0:00:03 0:00:00
+  ✓ Dataset 1 (28 DJIA): 3627 days | Train=(60, 2516), Val=(2516, 2851), Test=(2851, 3627)
+  ✓ Dataset 2 (Top 30):  3627 days | Train=(60, 2516), Val=(2516, 2851), Test=(2851, 3627)
+  ✓ Dataset 3 (Live):    4502 days | Unseen Forward=(3626, 4502) (2023-05-31 -> 2026-11-24)
+
+PHASE 2: Multi-Seed Joint CMDP RL Training (Stress Digital Twins + Val Selection)
+  ✓ Digital Twins Ready ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% • 12/12 0:00:03 0:00:00
+  [Seed 0 | Step 10000/50000] D1-Val SR=0.544 MDD=-24.6% | D2-Val SR=0.576 MDD=-26.1% | Score=1.273 ⭐ NEW BEST
+  [Seed 0 | Step 20000/50000] D1-Val SR=0.541 MDD=-24.8% | D2-Val SR=0.573 MDD=-26.4% | Score=1.263 (Eval)
+  [Seed 0 | Step 30000/50000] D1-Val SR=0.542 MDD=-24.5% | D2-Val SR=0.568 MDD=-26.1% | Score=1.255 (Eval)
+  [Seed 0 | Step 40000/50000] D1-Val SR=0.541 MDD=-24.5% | D2-Val SR=0.566 MDD=-26.1% | Score=1.252 (Eval)
+  [Seed 0 | Step 50000/50000] D1-Val SR=0.526 MDD=-25.2% | D2-Val SR=0.542 MDD=-26.8% | Score=1.190 (Eval)
+  Training MARS-Fusion Seed 0... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% • 61440/50000 0:00:29 0:00:00
+  ✓ Seed 0 complete in 36.9s (Best Step 10000 -> mars_fusion_s0.zip)
+  [Seed 1 | Step 10000/50000] D1-Val SR=0.561 MDD=-23.4% | D2-Val SR=0.575 MDD=-24.9% | Score=1.302 ⭐ NEW BEST
+  [Seed 1 | Step 20000/50000] D1-Val SR=0.562 MDD=-23.2% | D2-Val SR=0.578 MDD=-24.7% | Score=1.309 ⭐ NEW BEST
+  [Seed 1 | Step 30000/50000] D1-Val SR=0.576 MDD=-22.9% | D2-Val SR=0.586 MDD=-24.4% | Score=1.346 ⭐ NEW BEST
+  [Seed 1 | Step 40000/50000] D1-Val SR=0.577 MDD=-22.9% | D2-Val SR=0.587 MDD=-24.4% | Score=1.348 ⭐ NEW BEST
+  [Seed 1 | Step 50000/50000] D1-Val SR=0.549 MDD=-23.5% | D2-Val SR=0.543 MDD=-25.0% | Score=1.238 (Eval)
+  Training MARS-Fusion Seed 1... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% • 61440/50000 0:00:29 0:00:00
+  ✓ Seed 1 complete in 37.0s (Best Step 40000 -> mars_fusion_s1.zip)
+  [Seed 2 | Step 10000/50000] D1-Val SR=0.557 MDD=-23.9% | D2-Val SR=0.586 MDD=-25.4% | Score=1.314 ⭐ NEW BEST
+  [Seed 2 | Step 20000/50000] D1-Val SR=0.551 MDD=-24.1% | D2-Val SR=0.583 MDD=-25.7% | Score=1.300 (Eval)
+  [Seed 2 | Step 30000/50000] D1-Val SR=0.558 MDD=-23.7% | D2-Val SR=0.588 MDD=-25.2% | Score=1.318 ⭐ NEW BEST
+  [Seed 2 | Step 40000/50000] D1-Val SR=0.576 MDD=-23.4% | D2-Val SR=0.600 MDD=-24.8% | Score=1.363 ⭐ NEW BEST
+  [Seed 2 | Step 50000/50000] D1-Val SR=0.576 MDD=-23.2% | D2-Val SR=0.605 MDD=-24.7% | Score=1.368 ⭐ NEW BEST
+  Training MARS-Fusion Seed 2... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% • 61440/50000 0:00:28 0:00:00
+  ✓ Seed 2 complete in 35.7s (Best Step 50000 -> mars_fusion_s2.zip)
+
+PHASE 3: Comprehensive 3-Dataset & Cost-Stress Evaluation vs Base Paper
+  Running Backtests across All 3 Datasets & Cost Regimes... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% • 24/24 0:00:10 0:00:00
+
+                                                         MARS-FUSION RL ENSEMBLE vs BASE PAPER BENCHMARKS (ALL 3 DATASETS)                                                          
+╭─────────────────────┬──────────────┬─────────────────────┬───────┬─────────┬─────────┬────────┬────────┬─────────┬─────────┬────────┬───────┬───────┬───────┬────────────────────╮
+│ Dataset             │ Cost         │ Model               │ Split │ AccRet% │ AnnRet% │   Vol% │ Sharpe │ Sortino │  MaxDD% │ Calmar │ Gross │  Turn │ Calls │ Verdict            │
+├─────────────────────┼──────────────┼─────────────────────┼───────┼─────────┼─────────┼────────┼────────┼─────────┼─────────┼────────┼───────┼───────┼───────┼────────────────────┤
+│ Dataset 1 (28 DJIA) │ Paper 0.1%   │ Base Paper: EW 1x   │ Test  │  +50.1% │  14.11% │ 16.92% │  0.865 │   1.240 │ -21.06% │  0.670 │ 1.00x │ 0.011 │   0   │ BEATS BASELINES    │
+│ Dataset 1 (28 DJIA) │ Paper 0.1%   │ Base Paper: EW 2x   │ Test  │ +103.8% │  26.04% │ 33.80% │  0.855 │   1.226 │ -39.55% │  0.659 │ 2.00x │ 0.029 │   0   │ BEATS BASELINES    │
+│ Dataset 1 (28 DJIA) │ Paper 0.1%   │ OUR: MARS-Fusion    │  Val  │  +15.1% │  11.16% │ 20.24% │  0.624 │   0.846 │ -23.47% │  0.476 │ 1.16x │ 0.029 │   0   │ ROBUST             │
+│                     │              │ Ens                 │       │         │         │        │        │         │         │        │       │       │       │                    │
+│ Dataset 1 (28 DJIA) │ Paper 0.1%   │ OUR: MARS-Fusion    │ Test  │  +52.8% │  14.79% │ 17.94% │  0.859 │   1.205 │ -21.47% │  0.689 │ 1.24x │ 0.028 │   0   │ BEATS BASELINES    │
+│                     │              │ Ens                 │       │         │         │        │        │         │         │        │       │       │       │                    │
+│ Dataset 2 (Top 30)  │ Paper 0.1%   │ Base Paper: EW 1x   │ Test  │  +74.4% │  19.83% │ 20.18% │  0.998 │   1.448 │ -25.46% │  0.779 │ 1.00x │ 0.014 │   0   │ BEATS BASELINES    │
+│ Dataset 2 (Top 30)  │ Paper 0.1%   │ Base Paper: EW 2x   │ Test  │ +164.3% │  37.17% │ 40.33% │  0.986 │   1.434 │ -46.82% │  0.794 │ 2.00x │ 0.035 │   0   │ CRASHED (-46.8%    │
+│                     │              │                     │       │         │         │        │        │         │         │        │       │       │       │ DD)                │
+│ Dataset 2 (Top 30)  │ Paper 0.1%   │ OUR: MARS-Fusion    │ Train │ +590.3% │  21.93% │ 18.99% │  1.140 │   1.626 │ -22.79% │  0.962 │ 1.25x │ 0.026 │   0   │ ALPHA LEADER       │
+│                     │              │ Ens                 │       │         │         │        │        │         │         │        │       │       │       │                    │
+│ Dataset 2 (Top 30)  │ Paper 0.1%   │ OUR: MARS-Fusion    │  Val  │  +16.9% │  12.49% │ 22.23% │  0.641 │   0.862 │ -24.95% │  0.501 │ 1.16x │ 0.029 │   0   │ ROBUST             │
+│                     │              │ Ens                 │       │         │         │        │        │         │         │        │       │       │       │                    │
+│ Dataset 2 (Top 30)  │ Paper 0.1%   │ OUR: MARS-Fusion    │ Test  │  +83.7% │  21.87% │ 20.66% │  1.061 │   1.507 │ -26.12% │  0.837 │ 1.24x │ 0.030 │   0   │ BEATS BASELINES    │
+│                     │              │ Ens                 │       │         │         │        │        │         │         │        │       │       │       │                    │
+│ Dataset 3 (Live     │ Paper 0.1%   │ Base Paper: EW 1x   │ Live  │ +112.8% │  24.30% │ 15.50% │  1.481 │   2.176 │ -20.08% │  1.210 │ 1.00x │ 0.014 │   0   │ ALPHA LEADER       │
+│ 23-26)              │              │                     │       │         │         │        │        │         │         │        │       │       │       │                    │
+│ Dataset 3 (Live     │ Paper 0.1%   │ Base Paper: EW 2x   │ Live  │ +312.3% │  50.38% │ 30.91% │  1.475 │   2.169 │ -37.40% │  1.347 │ 2.00x │ 0.032 │   0   │ ALPHA LEADER       │
+│ 23-26)              │              │                     │       │         │         │        │        │         │         │        │       │       │       │                    │
+│ Dataset 3 (Live     │ Paper 0.1%   │ OUR: MARS-Fusion    │ Live  │ +113.4% │  24.40% │ 15.61% │  1.477 │   2.101 │ -24.50% │  0.996 │ 1.25x │ 0.031 │   0   │ ALPHA LEADER       │
+│ 23-26)              │              │ Ens                 │       │         │         │        │        │         │         │        │       │       │       │                    │
+│ Dataset 1 (28 DJIA) │ Realistic 1x │ Base Paper: EW 1x   │ Test  │  +49.8% │  14.05% │ 16.92% │  0.862 │   1.235 │ -21.09% │  0.666 │ 1.00x │ 0.011 │   0   │ BEATS BASELINES    │
+│ Dataset 1 (28 DJIA) │ Realistic 1x │ Base Paper: EW 2x   │ Test  │  +79.4% │  20.93% │ 33.80% │  0.732 │   1.045 │ -41.38% │  0.506 │ 2.00x │ 0.029 │   0   │ ROBUST             │
+│ Dataset 1 (28 DJIA) │ Realistic 1x │ OUR: MARS-Fusion    │  Val  │  +13.4% │   9.92% │ 20.21% │  0.569 │   0.769 │ -23.53% │  0.422 │ 1.16x │ 0.029 │   0   │ ROBUST             │
+│                     │              │ Ens                 │       │         │         │        │        │         │         │        │       │       │       │                    │
+│ Dataset 1 (28 DJIA) │ Realistic 1x │ OUR: MARS-Fusion    │ Test  │  +47.7% │  13.51% │ 17.94% │  0.797 │   1.114 │ -21.86% │  0.618 │ 1.24x │ 0.028 │   0   │ ROBUST             │
+│                     │              │ Ens                 │       │         │         │        │        │         │         │        │       │       │       │                    │
+│ Dataset 2 (Top 30)  │ Realistic 1x │ Base Paper: EW 1x   │ Test  │  +74.1% │  19.75% │ 20.17% │  0.994 │   1.443 │ -25.50% │  0.774 │ 1.00x │ 0.014 │   0   │ BEATS BASELINES    │
+│ Dataset 2 (Top 30)  │ Realistic 1x │ Base Paper: EW 2x   │ Test  │ +132.5% │  31.57% │ 40.33% │  0.883 │   1.278 │ -48.40% │  0.652 │ 2.00x │ 0.035 │   0   │ CRASHED (-48.4%    │
+│                     │              │                     │       │         │         │        │        │         │         │        │       │       │       │ DD)                │
+│ Dataset 2 (Top 30)  │ Realistic 1x │ OUR: MARS-Fusion    │ Train │ +519.2% │  20.58% │ 18.99% │  1.081 │   1.538 │ -23.00% │  0.895 │ 1.25x │ 0.026 │   0   │ BEATS BASELINES    │
+│                     │              │ Ens                 │       │         │         │        │        │         │         │        │       │       │       │                    │
+│ Dataset 2 (Top 30)  │ Realistic 1x │ OUR: MARS-Fusion    │  Val  │  +15.2% │  11.25% │ 22.21% │  0.592 │   0.794 │ -25.02% │  0.450 │ 1.16x │ 0.029 │   0   │ ROBUST             │
+│                     │              │ Ens                 │       │         │         │        │        │         │         │        │       │       │       │                    │
+│ Dataset 2 (Top 30)  │ Realistic 1x │ OUR: MARS-Fusion    │ Test  │  +77.5% │  20.52% │ 20.65% │  1.007 │   1.427 │ -26.75% │  0.767 │ 1.24x │ 0.030 │   0   │ BEATS BASELINES    │
+│                     │              │ Ens                 │       │         │         │        │        │         │         │        │       │       │       │                    │
+│ Dataset 3 (Live     │ Realistic 1x │ Base Paper: EW 1x   │ Live  │ +112.3% │  24.22% │ 15.50% │  1.477 │   2.169 │ -20.09% │  1.206 │ 1.00x │ 0.014 │   0   │ ALPHA LEADER       │
+│ 23-26)              │              │                     │       │         │         │        │        │         │         │        │       │       │       │                    │
+│ Dataset 3 (Live     │ Realistic 1x │ Base Paper: EW 2x   │ Live  │ +256.9% │  44.26% │ 30.91% │  1.341 │   1.960 │ -37.77% │  1.172 │ 2.00x │ 0.032 │   0   │ ALPHA LEADER       │
+│ 23-26)              │              │                     │       │         │         │        │        │         │         │        │       │       │       │                    │
+│ Dataset 3 (Live     │ Realistic 1x │ OUR: MARS-Fusion    │ Live  │ +104.8% │  22.94% │ 15.61% │  1.402 │   1.987 │ -24.62% │  0.931 │ 1.25x │ 0.031 │   0   │ ALPHA LEADER       │
+│ 23-26)              │              │ Ens                 │       │         │         │        │        │         │         │        │       │       │       │                    │
+╰─────────────────────┴──────────────┴─────────────────────┴───────┴─────────┴─────────┴────────┴────────┴─────────┴─────────┴────────┴───────┴───────┴───────┴────────────────────╯
+  Running 1x / 2x / 3x Cost-Stress Resilience... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% • 9/9 0:00:12 0:00:00
+
+              COST STRESS RESILIENCE (1x / 2x / 3x INSTITUTIONAL COSTS)               
+╭──────────────────────────┬──────────┬─────────┬─────────┬────────┬─────────┬───────╮
+│ Dataset                  │ CostMult │ AccRet% │ AnnRet% │ Sharpe │  MaxDD% │ Calls │
+├──────────────────────────┼──────────┼─────────┼─────────┼────────┼─────────┼───────┤
+│ Dataset 1 (28 DJIA) Test │    1x    │  +47.7% │  13.52% │  0.797 │ -21.86% │   0   │
+│ Dataset 2 (Top 30) Test  │    1x    │  +77.5% │  20.51% │  1.007 │ -26.75% │   0   │
+│ Dataset 3 (Live 23-26)   │    1x    │ +104.8% │  22.94% │  1.402 │ -24.62% │   0   │
+│ Dataset 1 (28 DJIA) Test │    2x    │  +39.6% │  11.47% │  0.695 │ -22.51% │   0   │
+│ Dataset 2 (Top 30) Test  │    2x    │  +67.6% │  18.28% │  0.917 │ -27.77% │   0   │
+│ Dataset 3 (Live 23-26)   │    2x    │  +91.4% │  20.55% │  1.276 │ -24.87% │   0   │
+│ Dataset 1 (28 DJIA) Test │    3x    │  +32.1% │   9.46% │  0.594 │ -23.54% │   0   │
+│ Dataset 2 (Top 30) Test  │    3x    │  +58.2% │  16.10% │  0.827 │ -28.77% │   0   │
+│ Dataset 3 (Live 23-26)   │    3x    │  +78.8% │  18.22% │  1.150 │ -25.11% │   0   │
+╰──────────────────────────┴──────────┴─────────┴─────────┴────────┴─────────┴───────╯
+╭───────────────────────────────────────────────────────────────────╮
+│ ✓ ALL TRAINING, TESTING & 3-DATASET BENCHMARKS COMPLETE in 198.6s │
+╰───────────────────────────────────────────────────────────────────╯

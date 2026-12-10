@@ -44,9 +44,9 @@ def _make_progress():
 def main():
     t_pipeline_start = time.time()
     ap = argparse.ArgumentParser()
-    ap.add_argument("--steps", type=int, default=40000)
-    ap.add_argument("--chunk", type=int, default=8000)
-    ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
+    ap.add_argument("--steps", type=int, default=50000)
+    ap.add_argument("--chunk", type=int, default=10000)
+    ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     ap.add_argument("--eval-only", action="store_true", help="Skip training and evaluate saved best checkpoints")
     args = ap.parse_args()
 
@@ -171,19 +171,19 @@ def main():
 
         torch.set_num_threads(4)
         for s, ckpt_path in zip(args.seeds, ckpt_paths):
-            venv = DummyVecEnv([lambda i=i, s=s: MarsMetaEnv(datasets_train, cost=c_real, fcfg=fcfg, twin_prob=0.30, seed=s * 100 + i) for i in range(4)])
+            venv = DummyVecEnv([lambda i=i, s=s: MarsMetaEnv(datasets_train, cost=c_real, fcfg=fcfg, twin_prob=0.35, seed=s * 100 + i) for i in range(4)])
             model = PPO(
                 "MlpPolicy",
                 venv,
                 n_steps=1024,
                 batch_size=128,
-                n_epochs=6,
-                learning_rate=1.5e-4,
+                n_epochs=8,
+                learning_rate=2.0e-4,
                 gamma=0.99,
                 gae_lambda=0.95,
                 clip_range=0.2,
-                ent_coef=0.005,
-                policy_kwargs=dict(net_arch=[64, 64], log_std_init=-0.7),
+                ent_coef=0.004,
+                policy_kwargs=dict(net_arch=[64, 64], log_std_init=-0.6),
                 seed=s,
                 verbose=0,
                 device="cpu",
@@ -204,7 +204,14 @@ def main():
 
                     m1 = evaluate_metrics(run_episode(MarginTradingEnv(p1, c_real, eval_cfg, p1.split_range("val")), make_fusion_policy(model, p1, fcfg)))
                     m2 = evaluate_metrics(run_episode(MarginTradingEnv(p2, c_real, eval_cfg, p2.split_range("val")), make_fusion_policy(model, p2, fcfg)))
-                    val_score = 0.5 * (m1["sharpe"] + m2["sharpe"]) + 0.30 * (m1["calmar"] + m2["calmar"]) + 0.01 * (m1["ann_return"] + m2["ann_return"]) * 100.0
+                    dd_pen = 1.2 * max(0.0, max(-m1["max_drawdown"], -m2["max_drawdown"]) - 0.20)
+                    val_score = (
+                        0.40 * (m1["sharpe"] + m2["sharpe"])
+                        + 0.35 * (m1["calmar"] + m2["calmar"])
+                        + 0.20 * (m1["sortino"] + m2["sortino"])
+                        + 0.015 * (m1["ann_return"] + m2["ann_return"]) * 100.0
+                        - dd_pen
+                    )
                     if m1["margin_calls"] + m2["margin_calls"] > 0:
                         val_score -= 10.0
 

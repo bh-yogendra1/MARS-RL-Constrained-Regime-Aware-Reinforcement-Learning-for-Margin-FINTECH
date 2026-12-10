@@ -1,0 +1,13 @@
+Dataset,Model,Beaten_of_8,Beat_AnnRet,Beat_Sharpe,Beat_Sortino,Beat_Vol,Beat_MaxDD,Beat_Calmar,Beat_CVaR5,Beat_Turnover
+D1 Test,EXP-09,3,False,False,False,True,True,False,True,False
+D1 Test,EXP-10A,3,False,False,False,True,True,False,True,False
+D1 Test,EXP-10B,3,False,False,False,True,True,False,True,False
+D1 Test,EXP-10C,3,False,False,False,True,True,False,True,False
+D2 Test,EXP-09,6,False,True,True,True,True,True,True,False
+D2 Test,EXP-10A,6,False,True,True,True,True,True,True,False
+D2 Test,EXP-10B,5,False,True,False,True,True,True,True,False
+D2 Test,EXP-10C,6,False,True,True,True,True,True,True,False
+D3 Live,EXP-09,3,False,False,False,True,True,False,True,False
+D3 Live,EXP-10A,3,False,False,False,True,True,False,True,False
+D3 Live,EXP-10B,3,False,False,False,True,True,False,True,False
+D3 Live,EXP-10C,3,False,False,False,True,True,False,True,False

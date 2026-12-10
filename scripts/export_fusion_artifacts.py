@@ -58,7 +58,8 @@ def main():
     d3_rng = (d3_start, p3.T)
 
     fcfg = FusionConfig()
-    models = [PPO.load(str(ROOT / f"models/fusion/mars_fusion_s{s}.zip"), device="cpu") for s in (0, 1, 2)]
+    ckpts = sorted((ROOT / "models/fusion").glob("mars_fusion_s*.zip"))
+    models = [PPO.load(str(c), device="cpu") for c in ckpts]
 
     c_paper = CostConfig(slippage=0.0, borrow_fee_annual=0.0, loan_rate_annual=0.0)
     c_real = CostConfig()

@@ -1,0 +1,41 @@
+{
+  "checkpoints": [
+    "mars_fusion_s0.zip",
+    "mars_fusion_s1.zip",
+    "mars_fusion_s2.zip",
+    "mars_fusion_s3.zip",
+    "mars_fusion_s4.zip"
+  ],
+  "fusion_config": {
+    "hold_days": 15,
+    "top_frac": 0.65,
+    "alpha_min": 0.25,
+    "alpha_max": 0.7,
+    "def_min": 0.0,
+    "def_max": 0.35,
+    "lev_min": 0.25,
+    "lev_max": 1.85,
+    "budget_min": 0.01,
+    "budget_max": 0.072,
+    "mix_ema": 0.25,
+    "lev_ema_up": 0.25,
+    "lev_ema_down": 0.65,
+    "dd_budget": 0.13,
+    "eta_down": 0.012,
+    "turn_pen": 0.12,
+    "cvar_pen": 25.0,
+    "sub_episode_len": 504
+  },
+  "cost_config": {
+    "trade_cost": 0.001,
+    "slippage": 0.0002,
+    "borrow_fee_annual": 0.005,
+    "loan_rate_annual": 0.04,
+    "maintenance_warning": 0.4,
+    "maintenance_strict": 0.3,
+    "liquidation_target": 0.5,
+    "liquidation_fee": 0.001,
+    "initial_equity": 100000.0,
+    "ruin_fraction": 0.2
+  }
+}

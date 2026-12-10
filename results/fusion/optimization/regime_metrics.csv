@@ -1,0 +1,4 @@
+dataset,total_days,regime_transitions,avg_regime_duration,bull_days,sideways_days,bear_days,highvol_days,crash_days
+D1 Test,775,109,7.045454545454546,330,269,89,87,0
+D2 Test,775,107,7.175925925925926,332,210,64,169,0
+D3 Live,875,84,10.294117647058824,500,287,62,26,0
