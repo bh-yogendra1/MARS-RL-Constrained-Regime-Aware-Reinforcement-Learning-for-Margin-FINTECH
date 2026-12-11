@@ -14,7 +14,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from .config import SPLITS, WARMUP
+from .config import PAPER_EXACT_SPLITS, SPLITS, WARMUP
 from .data_prep import indicator_arrays
 
 STOCK_FEATURES = ["ret1", "ret5", "ret20", "ret60", "vol20", "sma50_gap", "macd", "rsi", "cci", "adx"]
@@ -46,15 +46,20 @@ class Panel:
     def N(self) -> int:
         return len(self.tickers)
 
-    def split_range(self, name: str) -> tuple[int, int]:
+    def split_range(self, name: str, split_mode: str = "default") -> tuple[int, int]:
         """[lo, hi) index range of a split. 'valtest' = val and test contiguous."""
         if name == "valtest":
-            lo, _ = self.split_range("val")
-            _, hi = self.split_range("test")
+            lo, _ = self.split_range("val", split_mode=split_mode)
+            _, hi = self.split_range("test", split_mode=split_mode)
             return lo, hi
-        s, e = SPLITS[name]
-        lo = int(np.searchsorted(self.dates, np.datetime64(s), side="left"))
-        hi = int(np.searchsorted(self.dates, np.datetime64(e), side="left"))
+        if split_mode == "paper_exact":
+            s, e = PAPER_EXACT_SPLITS[name]
+            lo = int(np.searchsorted(self.dates, np.datetime64(s), side="left"))
+            hi = int(np.searchsorted(self.dates, np.datetime64(e), side="right"))
+        else:
+            s, e = SPLITS[name]
+            lo = int(np.searchsorted(self.dates, np.datetime64(s), side="left"))
+            hi = int(np.searchsorted(self.dates, np.datetime64(e), side="left"))
         return (max(lo, WARMUP) if name == "train" else lo), hi
 
 

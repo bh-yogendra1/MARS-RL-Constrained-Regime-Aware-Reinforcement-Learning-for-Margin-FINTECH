@@ -1,0 +1,12 @@
+run_id,date,start_time,end_time,wait_seconds,run_seconds,total_seconds,host,gpu_model,gpu_count,device_used,vram_peak_mb,process_name,command,status,source,notes
+log_fusion_5seed_train,2026-12-09,2026-12-09 18:09:28,2026-12-09 18:09:28,0,1,1,172.30.1.73,NVIDIA A100-PCIE-40GB,5,cuda/cpu,unknown,fusion_5seed_train,log:fusion_5seed_train.log,COMPLETED,backfill_logs,size_bytes=19587
+log_fusion_master,2026-12-03,2026-12-03 03:47:34,2026-12-03 03:47:34,0,1,1,172.30.1.73,NVIDIA A100-PCIE-40GB,5,cuda/cpu,unknown,fusion_master,log:fusion_master.log,COMPLETED,backfill_logs,size_bytes=18833
+log_fusion_risk_aware_train,2026-12-09,2026-12-09 17:52:43,2026-12-09 17:52:43,0,1,1,172.30.1.73,NVIDIA A100-PCIE-40GB,5,cuda/cpu,unknown,fusion_risk_aware_train,log:fusion_risk_aware_train.log,COMPLETED,backfill_logs,size_bytes=18290
+log_fusion_v2_train,2026-12-09,2026-12-09 17:21:43,2026-12-09 17:21:43,0,1,1,172.30.1.73,NVIDIA A100-PCIE-40GB,5,cuda/cpu,unknown,fusion_v2_train,log:fusion_v2_train.log,COMPLETED,backfill_logs,size_bytes=17963
+log_fusion_v3_train,2026-12-09,2026-12-09 17:35:59,2026-12-09 17:35:59,0,1,1,172.30.1.73,NVIDIA A100-PCIE-40GB,5,cuda/cpu,unknown,fusion_v3_train,log:fusion_v3_train.log,COMPLETED,backfill_logs,size_bytes=17993
+ckpt_models_fusion,2026-12-09,2026-12-09 18:04:50,2026-12-09 18:08:43,0,233,233,172.30.1.73,NVIDIA A100-PCIE-40GB,5,cpu/cuda,unknown,models/fusion,checkpoints:5_files,COMPLETED,backfill_models,n_checkpoints=5
+ckpt_models_fusion_optimization,2026-12-09,2026-12-09 18:42:45,2026-12-09 18:47:07,0,262,262,172.30.1.73,NVIDIA A100-PCIE-40GB,5,cpu/cuda,unknown,models/fusion/optimization,checkpoints:5_files,COMPLETED,backfill_models,n_checkpoints=5
+ckpt_models_refit,2026-11-18,2026-11-18 17:12:54,2026-11-18 17:12:54,0,1,1,172.30.1.73,NVIDIA A100-PCIE-40GB,5,cpu/cuda,unknown,models/refit,checkpoints:5_files,COMPLETED,backfill_models,n_checkpoints=5
+ckpt_models_v2,2026-11-18,2026-11-18 17:12:54,2026-11-18 17:12:54,0,1,1,172.30.1.73,NVIDIA A100-PCIE-40GB,5,cpu/cuda,unknown,models/v2,checkpoints:18_files,COMPLETED,backfill_models,n_checkpoints=18
+ckpt_models_v2_task3,2026-12-11,2026-12-10 18:52:21,2026-12-11 11:48:00,0,60938,60938,172.30.1.73,NVIDIA A100-PCIE-40GB,5,cpu/cuda,unknown,models/v2_task3,checkpoints:18_files,COMPLETED,backfill_models,n_checkpoints=18
+ckpt_models_v2_task4_partB,2026-12-11,2026-12-11 12:35:13,2026-12-11 19:50:48,0,26134,26134,172.30.1.73,NVIDIA A100-PCIE-40GB,5,cpu/cuda,unknown,models/v2_task4_partB,checkpoints:18_files,COMPLETED,backfill_models,n_checkpoints=18

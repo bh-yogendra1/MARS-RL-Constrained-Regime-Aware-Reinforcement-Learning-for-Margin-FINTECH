@@ -41,6 +41,18 @@ class FusionConfig:
     turn_pen: float = 0.12
     cvar_pen: float = 25.0
     sub_episode_len: int = 504
+    # v2_mode flags (default False preserves all legacy behavior)
+    v2_mode: bool = False
+    decision_every: int = 5
+    core_mode: str = "hrp"
+    use_alpha: bool = True
+    hard_overrides: bool = True
+    operating_point: str = "aggressive"
+    reward_mode: str = "mars"
+    kappa_mv: float = 0.03
+    lev_deadband: float = 0.0
+    def_deadband: float = 0.0
+    act_pen: float = 0.0
 
 
 def compute_core_sat_units(
@@ -281,6 +293,42 @@ def apply_conformal_guard(w_target: np.ndarray, panel: Panel, t: int, budget: fl
     return w_target * scale
 
 
+def v2_operating_params(cfg: FusionConfig) -> tuple[float, float]:
+    """Return (guard_budget, lev_cap) for v2_mode operating_point."""
+    if cfg.operating_point == "conservative":
+        return 0.025, 1.5
+    return 0.045, 2.0
+
+
+def v2_decode_action(action: np.ndarray, cfg: FusionConfig) -> tuple[float, float]:
+    """Decode v2 Box(-1,1,(2,)) action into (target_lev, def_mix)."""
+    a = np.clip(np.asarray(action, dtype=np.float64), -1.0, 1.0)
+    _, lev_cap = v2_operating_params(cfg)
+    lev = 0.5 * (float(a[0]) + 1.0) * lev_cap
+    def_mix = 0.5 * (float(a[1]) + 1.0) * 0.6
+    return float(lev), float(def_mix)
+
+
+def v2_build_obs(
+    panel: Panel, t: int, gross: float, dd: float, dd_vel: float,
+    sp_a: float, sp_d: float, b200: float, tr120: float, turb: float, vol_acc: float,
+    cur_lev: float, cur_def_mix: float,
+) -> np.ndarray:
+    """26-dim observation for v2_mode: 22-dim base + cur_lev/2, cur_def_mix, is_crash, is_volatile."""
+    base22 = build_meta_obs(panel, t, gross, dd, dd_vel, sp_a, sp_d, b200, tr120, turb, vol_acc)
+    vol_ratio = float(panel.mkt[t, 0] / max(panel.mkt[t, 1], 1e-6))
+    is_crash = 1.0 if (turb > 2.00 or (vol_acc > 0.55 and vol_ratio > 1.25)) else 0.0
+    is_volatile = 1.0 if (vol_ratio > 1.25 or turb > 1.60) else 0.0
+    extra4 = np.array([cur_lev / 2.0, cur_def_mix, is_crash, is_volatile], dtype=np.float32)
+    return np.concatenate([base22, extra4])
+
+
+def v2_target_weights(w_ew: np.ndarray, w_def_t: np.ndarray, lev: float, def_mix: float) -> np.ndarray:
+    """v2 portfolio target weights before conformal guard."""
+    w_unit = (1.0 - def_mix) * w_ew + def_mix * w_def_t
+    return w_unit * lev
+
+
 class MarsMetaEnv(gym.Env):
     """Dimension-invariant Risk-Aware CVaR CMDP Meta-Environment."""
 
@@ -306,8 +354,16 @@ class MarsMetaEnv(gym.Env):
             t_caches = [compute_core_sat_units(tw, self.fcfg.hold_days, self.fcfg.top_frac) for tw in twins]
             self.entries.append((panel, split_rng, p_cache, twins, t_caches))
 
-        self.observation_space = spaces.Box(-5.0, 5.0, (22,), np.float32)
-        self.action_space = spaces.Box(-1.0, 1.0, (4,), np.float32)
+        if self.fcfg.v2_mode:
+            self.observation_space = spaces.Box(-5.0, 5.0, (26,), np.float32)
+            self.action_space = spaces.Box(-1.0, 1.0, (2,), np.float32)
+        else:
+            self.observation_space = spaces.Box(-5.0, 5.0, (22,), np.float32)
+            self.action_space = spaces.Box(-1.0, 1.0, (4,), np.float32)
+        self.lam_dd = 0.0
+        self.lam_mg = 0.0
+        self._v2_lev = 1.0
+        self._v2_def = 0.3
 
         self.mu_margin = 2.0
         self.mu_dd = 2.0
@@ -387,6 +443,16 @@ class MarsMetaEnv(gym.Env):
         self._dd = 0.0
         self._prev_dd = 0.0
         t = self._sim.t
+        if self.fcfg.v2_mode:
+            self._v2_lev = 1.0
+            self._v2_def = 0.3
+            obs = v2_build_obs(
+                use_p, t, self._gross, self._dd, 0.0,
+                float(self._sp_a[t]), float(self._sp_d[t]), float(self._b200[t]),
+                float(self._tr120[t]), float(self._turb[t]), float(self._vol_acc[t]),
+                self._v2_lev, self._v2_def,
+            )
+            return obs, {}
         obs = build_meta_obs(
             use_p, t, self._gross, self._dd, 0.0,
             float(self._sp_a[t]), float(self._sp_d[t]), float(self._b200[t]),
@@ -395,6 +461,8 @@ class MarsMetaEnv(gym.Env):
         return obs, {}
 
     def step(self, action):
+        if self.fcfg.v2_mode:
+            return self._step_v2(action)
         t = self._sim.t
         alpha_raw, def_raw, lev_raw, guard_budget = decode_meta_action(action, self.fcfg)
         alpha_raw, def_raw, lev_raw, guard_budget = _apply_regime_risk_controls(
@@ -428,6 +496,16 @@ class MarsMetaEnv(gym.Env):
         cv_reward = raw_reward - 5.0 * float(self._ew_lr[t]) - self.fcfg.cvar_pen * cvar_excess
 
         t_next = min(self._sim.t, self._panel.T - 1)
+        if self.fcfg.v2_mode:
+            self._v2_lev = 1.0
+            self._v2_def = 0.3
+            obs = v2_build_obs(
+                use_p, t, self._gross, self._dd, 0.0,
+                float(self._sp_a[t]), float(self._sp_d[t]), float(self._b200[t]),
+                float(self._tr120[t]), float(self._turb[t]), float(self._vol_acc[t]),
+                self._v2_lev, self._v2_def,
+            )
+            return obs, {}
         obs = build_meta_obs(
             self._panel, t_next, self._gross, self._dd, dd_vel,
             float(self._sp_a[t_next]), float(self._sp_d[t_next]), float(self._b200[t_next]),
@@ -435,8 +513,62 @@ class MarsMetaEnv(gym.Env):
         )
         return obs, float(cv_reward), terminated, truncated, info
 
+    def _step_v2(self, action):
+        t = self._sim.t
+        lev_new, def_new = v2_decode_action(action, self.fcfg)
+        lev = lev_new if abs(lev_new - self._v2_lev) > self.fcfg.lev_deadband else self._v2_lev
+        def_mix = def_new if abs(def_new - self._v2_def) > self.fcfg.def_deadband else self._v2_def
+        dlev = abs(lev - self._v2_lev)
+        ddef = abs(def_mix - self._v2_def)
+        self._v2_lev, self._v2_def = lev, def_mix
+        guard_budget, _ = v2_operating_params(self.fcfg)
+        w_ew = np.full(self._panel.N, 1.0 / self._panel.N, dtype=np.float64)
+        w_target = v2_target_weights(w_ew, self._def[t], lev, def_mix)
 
-def make_fusion_policy(models, panel: Panel, fcfg: FusionConfig | None = None):
+        eq_start = float(self._sim.eq)
+        eq_ratio_min = 1.0
+        terminated = False
+        truncated = False
+        info = {}
+        for day_i in range(self.fcfg.decision_every):
+            t_cur = self._sim.t
+            w_cur_target = w_target if day_i == 0 else self._sim.current_weights()
+            w_exec = apply_conformal_guard(w_cur_target, self._panel, t_cur, guard_budget)
+            _, _, term, trunc, info = self._sim.step_weights(w_exec)
+            eq_ratio_min = min(eq_ratio_min, float(info.get("margin_level", 1.0)))
+            terminated = bool(term)
+            truncated = bool(trunc)
+            if terminated or truncated:
+                break
+
+        eq_end = float(self._sim.eq)
+        R_k = float(np.log(max(eq_end, 1e-9) / max(eq_start, 1e-9)))
+        u_k = 100.0 * R_k - 0.5 * self.fcfg.kappa_mv * ((100.0 * R_k) ** 2)
+        self._gross = float(info.get("gross", 0.0))
+        self._prev_dd = self._dd
+        self._dd = float(info.get("dd", 0.0))
+        dd_vel = self._dd - self._prev_dd
+        c_dd = float(np.clip((self._dd - 0.15) / 0.10, 0.0, 1.0))
+        c_mg = float(np.clip((0.45 - eq_ratio_min) / 0.15, 0.0, 1.0))
+        r_k = float(u_k - self.lam_dd * c_dd - self.lam_mg * c_mg - self.fcfg.act_pen * (dlev + ddef))
+
+        info = dict(info)
+        info["u_k"] = u_k
+        info["c_dd"] = c_dd
+        info["c_mg"] = c_mg
+        info["R_k"] = R_k
+
+        t_next = min(self._sim.t, self._panel.T - 1)
+        obs = v2_build_obs(
+            self._panel, t_next, self._gross, self._dd, dd_vel,
+            float(self._sp_a[t_next]), float(self._sp_d[t_next]), float(self._b200[t_next]),
+            float(self._tr120[t_next]), float(self._turb[t_next]), float(self._vol_acc[t_next]),
+            self._v2_lev, self._v2_def,
+        )
+        return obs, r_k, terminated, truncated, info
+
+
+def make_fusion_policy(models, panel: Panel, fcfg: FusionConfig | None = None, debug_log: list | None = None):
     """Create a fast deterministic policy callable (single model or list of ensemble models)."""
     cfg = fcfg or FusionConfig()
     model_list = models if isinstance(models, (list, tuple)) else [models]
@@ -455,6 +587,25 @@ def make_fusion_policy(models, panel: Panel, fcfg: FusionConfig | None = None):
         dd = max(0.0, 1.0 - env.eq / max(env.peak, 1e-9))
         dd_vel = dd - prev_dd[0]
         prev_dd[0] = dd
+        if cfg.v2_mode:
+            meta_obs = v2_build_obs(
+                panel, t, gross, dd, dd_vel,
+                float(sp_a[t]), float(sp_d[t]), float(b200[t]),
+                float(tr120[t]), float(turb[t]), float(vol_acc[t]),
+                lev_state[0], def_state[0],
+            )
+            acts = [m.predict(meta_obs, deterministic=True)[0] for m in model_list]
+            decoded = [v2_decode_action(a, cfg) for a in acts]
+            lev_new = float(np.median([d[0] for d in decoded]))
+            def_new = float(np.median([d[1] for d in decoded]))
+            lev = lev_new if abs(lev_new - lev_state[0]) > cfg.lev_deadband else lev_state[0]
+            def_mix = def_new if abs(def_new - def_state[0]) > cfg.def_deadband else def_state[0]
+            lev_state[0], def_state[0] = lev, def_mix
+            guard_budget, _ = v2_operating_params(cfg)
+            w_ew = np.full(panel.N, 1.0 / panel.N, dtype=np.float64)
+            w_target = v2_target_weights(w_ew, w_def[t], lev, def_mix)
+            w_final = apply_conformal_guard(w_target, panel, t, guard_budget)
+            return "w", w_final
         meta_obs = build_meta_obs(
             panel, t, gross, dd, dd_vel,
             float(sp_a[t]), float(sp_d[t]), float(b200[t]),
@@ -463,10 +614,12 @@ def make_fusion_policy(models, panel: Panel, fcfg: FusionConfig | None = None):
         acts = [m.predict(meta_obs, deterministic=True)[0] for m in model_list]
         act = np.mean(acts, axis=0)
         alpha_raw, def_raw, lev_raw, guard_budget = decode_meta_action(act, cfg)
+        lev_raw_decoded = float(lev_raw)
         alpha_raw, def_raw, lev_raw, guard_budget = _apply_regime_risk_controls(
             alpha_raw, def_raw, lev_raw, guard_budget,
             panel, t, dd, float(turb[t]), float(vol_acc[t]), cfg,
         )
+        lev_raw_controlled = float(lev_raw)
         alpha_state[0] = (1.0 - cfg.mix_ema) * alpha_state[0] + cfg.mix_ema * alpha_raw
         def_state[0] = (1.0 - cfg.mix_ema) * def_state[0] + cfg.mix_ema * def_raw
         eta_lev = cfg.lev_ema_down if lev_raw < lev_state[0] else cfg.lev_ema_up
@@ -475,6 +628,35 @@ def make_fusion_policy(models, panel: Panel, fcfg: FusionConfig | None = None):
         w_unit = _blend_sleeves(w_core[t], w_alpha[t], w_def[t], alpha_state[0], def_state[0])
         w_target = w_unit * lev_state[0]
         w_final = apply_conformal_guard(w_target, panel, t, guard_budget)
+        if debug_log is not None:
+            sig = float(np.sqrt(max(float(w_target @ panel.cov[t] @ w_target), 1e-12)))
+            bound = float(panel.conf_q[t]) * sig
+            guard_scale = float(min(1.0, guard_budget / max(bound, 1e-12)))
+            vol_ratio = float(panel.mkt[t, 0] / max(panel.mkt[t, 1], 1e-6))
+            is_crash = bool(float(turb[t]) > 2.00 or (float(vol_acc[t]) > 0.55 and vol_ratio > 1.25))
+            is_volatile = bool(vol_ratio > 1.25 or float(turb[t]) > 1.60)
+            dd_throttle_active = bool(dd > 0.14)
+            row = {
+                "t": int(t),
+                "date": str(panel.dates[t])[:10],
+                "ens_act": [float(x) for x in act],
+                "seed_acts": [[float(x) for x in a] for a in acts],
+                "lev_raw_decoded": lev_raw_decoded,
+                "lev_raw_controlled": lev_raw_controlled,
+                "lev_state": float(lev_state[0]),
+                "alpha_state": float(alpha_state[0]),
+                "def_state": float(def_state[0]),
+                "guard_budget": float(guard_budget),
+                "guard_scale": guard_scale,
+                "final_gross": float(np.abs(w_final).sum()),
+                "is_crash": is_crash,
+                "is_volatile": is_volatile,
+                "dd_throttle_active": dd_throttle_active,
+                "portfolio_dd": float(dd),
+                "w_unit": w_unit.copy(),
+                "w_final": w_final.copy(),
+            }
+            debug_log.append(row)
         return "w", w_final
 
     return policy
