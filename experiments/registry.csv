@@ -12,3 +12,15 @@ EXP-11A,2026-12-09,49063a6,unrecoverable,"0,1,2,3,4",unrecoverable,unrecoverable
 EXP-11B,2026-12-09,49063a6,unrecoverable,"0,1,2,3,4",unrecoverable,unrecoverable
 EXP-11C,2026-12-09,49063a6,unrecoverable,"0,1,2,3,4",unrecoverable,unrecoverable
 EXP-11D,2026-12-09,49063a6,unrecoverable,"0,1,2,3,4",unrecoverable,unrecoverable
+v2_aggressive_k0.01,2026-12-10,ea662df,"v2_mode=True,op=aggressive,kappa=0.01,decision_every=5","0,1,2",see_task3_val_table,LOCKED
+v2_aggressive_k0.03,2026-12-10,ea662df,"v2_mode=True,op=aggressive,kappa=0.03,decision_every=5","0,1,2",see_task3_val_table,LOCKED
+v2_aggressive_k0.1,2026-12-10,ea662df,"v2_mode=True,op=aggressive,kappa=0.1,decision_every=5","0,1,2",see_task3_val_table,LOCKED
+v2_conservative_k0.01,2026-12-10,ea662df,"v2_mode=True,op=conservative,kappa=0.01,decision_every=5","0,1,2",see_task3_val_table,LOCKED
+v2_conservative_k0.03,2026-12-10,ea662df,"v2_mode=True,op=conservative,kappa=0.03,decision_every=5","0,1,2",see_task3_val_table,LOCKED
+v2_conservative_k0.1,2026-12-10,ea662df,"v2_mode=True,op=conservative,kappa=0.1,decision_every=5","0,1,2",see_task3_val_table,LOCKED
+v2_partB_aggressive_k0.1,2026-12-11,ea662df,"v2_mode=True,op=aggressive,kappa=0.1,lev_db=0.10,def_db=0.05,act_pen=0.5","0,1,2",see_task4_partB_val.csv,LOCKED
+v2_partB_aggressive_k0.3,2026-12-11,ea662df,"v2_mode=True,op=aggressive,kappa=0.3,lev_db=0.10,def_db=0.05,act_pen=0.5","0,1,2",see_task4_partB_val.csv,LOCKED
+v2_partB_aggressive_k1.0,2026-12-11,ea662df,"v2_mode=True,op=aggressive,kappa=1.0,lev_db=0.10,def_db=0.05,act_pen=0.5","0,1,2",see_task4_partB_val.csv,LOCKED
+v2_partB_conservative_k0.1,2026-12-11,ea662df,"v2_mode=True,op=conservative,kappa=0.1,lev_db=0.10,def_db=0.05,act_pen=0.5","0,1,2",see_task4_partB_val.csv,LOCKED
+v2_partB_conservative_k0.3,2026-12-11,ea662df,"v2_mode=True,op=conservative,kappa=0.3,lev_db=0.10,def_db=0.05,act_pen=0.5","0,1,2",see_task4_partB_val.csv,LOCKED
+v2_partB_conservative_k1.0,2026-12-11,ea662df,"v2_mode=True,op=conservative,kappa=1.0,lev_db=0.10,def_db=0.05,act_pen=0.5","0,1,2",see_task4_partB_val.csv,LOCKED

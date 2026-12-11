@@ -1,0 +1,13 @@
+Split,Model,MeanIC,NW_tstat,PosIC%,TB_Spread_Ann%
+D1-Val,LGBM_Ranker,0.0382,0.71,57.0,1.36
+D1-Val,ListNet_MLP,-0.0132,-0.24,48.7,-6.1
+D1-Val,Avg_Ranker(c),0.0074,0.12,50.7,-1.58
+D1-Val,Mom_12_1,-0.0001,-0.0,50.4,-0.77
+D2-Val,LGBM_Ranker,0.037,0.72,52.8,2.83
+D2-Val,ListNet_MLP,0.0177,0.36,52.5,-2.21
+D2-Val,Avg_Ranker(c),0.0297,0.57,51.3,1.32
+D2-Val,Mom_12_1,0.0536,1.14,57.6,9.01
+Pooled-Val,LGBM_Ranker,0.0376,0.99,54.9,2.09
+Pooled-Val,ListNet_MLP,0.0023,0.06,50.6,-4.16
+Pooled-Val,Avg_Ranker(c),0.0186,0.47,51.0,-0.13
+Pooled-Val,Mom_12_1,0.0268,0.8,54.0,4.12
